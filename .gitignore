@@ -1,0 +1,6 @@
+﻿# 构建中间产物
+_deploy/
+*.zip
+# 系统文件
+Thumbs.db
+desktop.ini

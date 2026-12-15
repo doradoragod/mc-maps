@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZCG MAP 恐怖地图清单 · 可检索</title>
+<style>
+  :root{
+    --bg:#0e0f12; --panel:#16181d; --panel2:#1d2027; --line:#2a2e37;
+    --txt:#e6e8ee; --dim:#9aa3b2; --acc:#c0392b; --acc2:#e74c3c; --ok:#27ae60; --warn:#f39c12;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{padding:18px 22px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1a0f10,#0e0f12)}
+  h1{margin:0 0 4px;font-size:20px;letter-spacing:.5px}
+  h1 span{color:var(--acc2)}
+  .sub{color:var(--dim);font-size:12px}
+  .wrap{padding:14px 22px 40px;max-width:1500px;margin:0 auto}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}
+  input[type=search]{
+    flex:1 1 320px;min-width:220px;padding:9px 12px;border-radius:8px;
+    border:1px solid var(--line);background:var(--panel);color:var(--txt);outline:none;font-size:14px
+  }
+  input[type=search]:focus{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(231,76,60,.15)}
+  select,.btn{
+    padding:8px 11px;border-radius:8px;border:1px solid var(--line);
+    background:var(--panel);color:var(--txt);cursor:pointer;font-size:13px
+  }
+  .btn:hover,select:hover{border-color:var(--acc2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+  .chip{
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--dim);cursor:pointer;font-size:12.5px;user-select:none
+  }
+  .chip:hover{color:var(--txt);border-color:var(--acc2)}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .count{color:var(--dim);font-size:12px;margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{
+    position:sticky;top:0;background:var(--panel2);color:var(--dim);
+    text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);
+    font-weight:600;white-space:nowrap;font-size:12px;z-index:2
+  }
+  tbody td{padding:9px 10px;border-bottom:1px solid #1f232b;vertical-align:top}
+  tbody tr:hover{background:#1a1d24}
+  .name{font-weight:600;color:#fff}
+  .name .en{font-size:11px;color:#5f6877;margin-left:6px}
+.name a{color:#fff;text-decoration:none;border-bottom:1px dotted #555}
+  .name a:hover{color:var(--acc2);border-color:var(--acc2)}
+  .desc{color:var(--dim);font-size:12.5px;margin-top:2px;max-width:520px}
+  .tag{display:inline-block;padding:1px 7px;border-radius:6px;background:#22262e;color:#aab;font-size:11.5px;margin:2px 4px 0 0;border:1px solid #2e333d}
+  .ver{font-family:Consolas,monospace;color:#9fd0ff;white-space:nowrap}
+  .size{font-family:Consolas,monospace;color:#c9d1d9;white-space:nowrap}
+  .dl a{display:inline-block;padding:4px 10px;border-radius:7px;text-decoration:none;font-size:12px;white-space:nowrap}
+  .dl .direct{background:#153d27;color:#7ee2a8;border:1px solid #1f6b41}
+  .dl .direct:hover{background:#1b5c3a}
+  .dl .page{background:#1c2333;color:#9fc4ff;border:1px solid #2c3d5e}
+  .dl .page:hover{background:#243050}
+  .urlinput{
+    display:block;margin-top:5px;width:180px;padding:2px 5px;font-size:10.5px;
+    background:#12141a;border:1px solid #262b34;color:#7f8a9c;border-radius:5px;
+    font-family:Consolas,monospace;cursor:copy
+  }
+  .urlinput:focus{outline:none;border-color:var(--acc2);color:#c9d1d9}
+  .pill{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid #333}
+  .pill.java{color:#f0b37e;border-color:#5b4327;background:#2a2015}
+  .pill.bed{color:#8fd0a8;border-color:#2b4d38;background:#16241c}
+  .mode{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:6px;border:1px solid #333;white-space:nowrap}
+  .mode.dual{color:#8fd0a8;border-color:#2b4d38;background:#16241c}
+  .mode.solo{color:#f0b37e;border-color:#5b4327;background:#2a2015}
+  .mode.unk{color:#8b94a5;border-color:#333;background:#1a1d24}
+  .note{margin-top:22px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:12.5px}
+  .note b{color:var(--txt)}
+  .note code{background:#22262e;padding:1px 5px;border-radius:4px;color:#d8b98a;font-size:12px}
+  .hot{color:var(--warn);font-size:11px;margin-left:6px}
+  @media (max-width:900px){ .desc{max-width:280px} .col-lang,.col-tags{display:none} }
+</style>
+<meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="ZCG MAP 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="恐怖地图清单 · ZCG MAP"><meta property="og:description" content="Minecraft 恐怖地图合集，含模式、版本、体积与来源页。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><style id="mc-shell-css">
+/* ============ 拟态玻璃侧栏 · 统一外壳 ============ */
+html { background:#07080c; }
+body{
+  background:
+    radial-gradient(900px 520px at 6% -8%, rgba(123,86,255,.20), transparent 62%),
+    radial-gradient(820px 460px at 96% 108%, rgba(46,168,148,.13), transparent 62%),
+    #0a0c12 !important;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:-12%; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(440px 440px at 16% 24%, rgba(138,92,246,.16), transparent 70%),
+    radial-gradient(400px 400px at 84% 76%, rgba(64,196,172,.10), transparent 70%);
+  filter:blur(14px);
+}
+body > *{ position:relative; z-index:1; }
+#mcSidebar{
+  position:fixed; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; z-index:60; left:16px; top:16px; bottom:16px; width:262px;
+  display:flex; flex-direction:column; padding:16px 14px 12px; border-radius:24px;
+  background:linear-gradient(160deg, rgba(46,50,68,.62), rgba(13,15,23,.74));
+  backdrop-filter: blur(28px) saturate(165%); -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow: 0 30px 70px rgba(0,0,0,.62), 0 2px 0 rgba(255,255,255,.04) inset,
+              inset 0 1px 0 rgba(255,255,255,.10), inset 0 -22px 44px rgba(0,0,0,.28);
+  transition: width .34s cubic-bezier(.4,.15,.2,1), transform .34s cubic-bezier(.4,.15,.2,1);
+  overflow:hidden;
+}
+#mcSidebar::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,0) 36%,
+             rgba(255,255,255,0) 64%, rgba(255,255,255,.05));
+  opacity:.6;
+}
+.sb-brand{display:flex; align-items:center; gap:11px; text-decoration:none; padding:4px 6px 12px; flex:0 0 auto}
+.sb-brand:hover{text-decoration:none}
+.sb-logo{
+  width:40px; height:40px; flex:0 0 auto; border-radius:13px; display:grid; place-items:center; font-size:19px;
+  background:linear-gradient(145deg,#2c2349,#151022);
+  box-shadow:6px 6px 14px rgba(0,0,0,.6), -4px -4px 10px rgba(255,255,255,.06),
+             0 0 0 1px rgba(155,124,240,.25) inset;
+}
+.sb-name{font-weight:800; font-size:15.5px; color:#fff; letter-spacing:.4px; white-space:nowrap; line-height:1.25}
+.sb-name em{font-style:normal; color:#a78bfa}
+.sb-sub{font-size:10.5px; color:#7f8a9f; white-space:nowrap; margin-top:1px}
+.sb-search{position:relative; flex:0 0 auto; margin:0 2px 10px}
+.sb-search input{
+  width:100%; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.06); outline:none;
+  background:#0d1017; color:#e6e9f0; font-size:12.5px; padding:0 12px 0 33px; font-family:inherit;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), inset -3px -3px 8px rgba(255,255,255,.03);
+}
+.sb-search input::placeholder{color:#68718a}
+.sb-search input:focus{border-color:rgba(155,124,240,.55); box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), 0 0 0 3px rgba(122,79,216,.18)}
+.sb-search span{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#7a86a2; font-size:14px; pointer-events:none}
+.sb-label{font-size:10px; letter-spacing:1.8px; color:#69738c; padding:6px 8px 5px; flex:0 0 auto}
+.sb-nav{display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-item{
+  display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:13px;
+  color:#c3cbdb; text-decoration:none; font-size:13.5px; position:relative; overflow:hidden;
+  background:linear-gradient(145deg, rgba(39,43,59,.60), rgba(18,21,31,.60));
+  box-shadow:5px 5px 13px rgba(0,0,0,.48), -3px -3px 9px rgba(255,255,255,.035),
+             inset 0 0 0 1px rgba(255,255,255,.03);
+  transition: transform .16s, box-shadow .16s, color .16s;
+  white-space:nowrap;
+}
+.sb-item:hover{
+  color:#fff; text-decoration:none; transform:translateX(2px);
+  box-shadow:6px 7px 17px rgba(0,0,0,.52), -3px -3px 9px rgba(255,255,255,.05),
+             inset 0 0 0 1px rgba(155,124,240,.35);
+}
+.sb-item.on{
+  color:#fff; background:linear-gradient(145deg,#2e2557,#1a1531);
+  box-shadow: inset 5px 5px 13px rgba(0,0,0,.6), inset -4px -4px 10px rgba(255,255,255,.05),
+             0 0 0 1px rgba(155,124,240,.5), 0 8px 26px rgba(122,79,216,.30);
+}
+.sb-item.on::before{
+  content:""; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#c4b5fd,#8b5cf6); box-shadow:0 0 12px rgba(139,92,246,.9);
+}
+.sb-ico{width:20px; text-align:center; flex:0 0 auto; display:grid; place-items:center; opacity:.92}
+.sb-ico svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.sb-item.on .sb-ico{color:#d8ccff; opacity:1}
+.sb-item:hover .sb-ico{color:#fff}
+.sb-spot{
+  margin:auto 4px 0; padding:12px 13px; border-radius:14px; flex:0 0 auto;
+  background:linear-gradient(150deg, rgba(122,79,216,.20), rgba(20,23,33,.55));
+  border:1px solid rgba(155,124,240,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 5px 5px 14px rgba(0,0,0,.4);
+}
+.sb-spot .t{font-size:12px; color:#d9cdfb; font-weight:700; letter-spacing:.3px}
+.sb-spot .d{font-size:11px; color:#8d97ab; margin-top:2px}
+.sb-spot a{display:inline-block; margin-top:8px; font-size:11.5px; color:#c4b5fd}
+.sb-spot a:hover{color:#fff}
+.sb-item .label{flex:1 1 auto; overflow:hidden; text-overflow:ellipsis}
+.sb-item small{
+  font-size:10px; color:#9aa4b7; background:rgba(0,0,0,.4); padding:1px 7px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.sb-sep{height:1px; margin:10px 4px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent); flex:0 0 auto}
+.sb-cats{display:flex; flex-wrap:wrap; gap:6px; padding:0 4px; flex:0 0 auto}
+.sb-cats a{
+  font-size:11px; color:#a9b3c6; text-decoration:none; padding:3px 9px; border-radius:999px;
+  background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.055);
+  box-shadow:3px 3px 8px rgba(0,0,0,.35);
+  transition:.16s;
+}
+.sb-cats a:hover{color:#fff; border-color:rgba(155,124,240,.45); text-decoration:none}
+.sb-foot{margin-top:10px; padding-top:12px; display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-src{display:flex; flex-wrap:wrap; gap:5px; padding:0 2px}
+.sb-src span{font-size:10px; color:#9aa4b7; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); padding:1px 7px; border-radius:999px}
+.sb-upd{font-size:10px; color:#5f6a7d; padding:0 4px; white-space:nowrap}
+.sb-collapse{
+  display:flex; align-items:center; justify-content:center; gap:6px; height:32px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.07); color:#9aa4b7; font-size:11.5px;
+  background:linear-gradient(145deg,rgba(41,45,61,.6),rgba(17,20,29,.6));
+  box-shadow:4px 4px 11px rgba(0,0,0,.48), -3px -3px 8px rgba(255,255,255,.03);
+  transition:.16s;
+}
+.sb-collapse:hover{color:#d7ccff; border-color:rgba(155,124,240,.4)}
+@media (min-width:1001px){ body{ padding-left:298px !important; } }
+@media (min-width:1001px){ body.sb-mini{ padding-left:112px !important; } }
+body.sb-mini #mcSidebar{ width:78px; padding:16px 11px 12px; }
+body.sb-mini .sb-brand{ justify-content:center; padding:4px 0 12px }
+body.sb-mini .sb-brand > div:last-child,
+body.sb-mini .sb-search,
+body.sb-mini .sb-label,
+body.sb-mini .sb-item .label,
+body.sb-mini .sb-item small,
+body.sb-mini .sb-cats,
+body.sb-mini .sb-spot,
+body.sb-mini .sb-src,
+body.sb-mini .sb-upd,
+body.sb-mini .sb-collapse span{ display:none; }
+body.sb-mini .sb-item{ justify-content:center; padding:11px 0; }
+body.sb-mini .sb-collapse{ font-size:0; }
+#sbBurger{
+  position:fixed; left:14px; top:14px; z-index:70; width:44px; height:44px; border-radius:14px;
+  display:none; align-items:center; justify-content:center; cursor:pointer; color:#e6e9f0; font-size:18px;
+  background:rgba(24,27,38,.72); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+#sbScrim{position:fixed; inset:0; z-index:55; background:rgba(4,5,9,.55); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .25s}
+@media (max-height:820px){ .sb-spot{display:none} }
+@media (max-width:1000px){
+  body{ padding-left:0 !important; }
+  #mcSidebar{ left:0; top:0; bottom:0; width:286px; border-radius:0 24px 24px 0; transform:translateX(-108%); }
+  body.sb-open #mcSidebar{ transform:none; }
+  body.sb-open #sbScrim{ opacity:1; pointer-events:auto; }
+  #sbBurger{ display:flex; }
+  body.sb-open{ overflow:hidden; }
+}
+
+body{ overflow-x:hidden; }
+@media (max-width:1000px){
+  .search, .search input{ max-width:100%; min-width:0; }
+  .search input{ flex:1 1 auto; }
+}
+/* 旧导航让位 */
+body[data-page="home"] .nav,
+body[data-page="picks"] .nav{ display:none !important; }
+body[data-page="daily"] .top{ display:none !important; }
+body[data-page="favs"] header .nav a{ display:none !important; }
+</style>
+</head>
+<body><script>document.body.setAttribute("data-page","horror");try{if(localStorage.getItem("mc_shell_mini")==="1")document.body.classList.add("sb-mini");}catch(e){}</script>
+<button id="sbBurger" aria-label="打开菜单">☰</button>
+<div id="sbScrim"></div>
+<aside id="mcSidebar" aria-label="站点导航">
+  <a class="sb-brand" href="index.html">
+    <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="sbgrad" x1="4" y1="3" x2="20" y2="21"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M12 3 20 7.4v9.2L12 21 4 16.6V7.4z" fill="rgba(124,58,237,.22)" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 7.4 12 12l8-4.6M12 12v9" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></div>
+    <div><div class="sb-name">ZCG <em>MAP</em></div><div class="sb-sub">Minecraft 地图库 · 8,820 张</div></div>
+  </a>
+  <form class="sb-search" action="mc_maps_db.html" method="get">
+    <span>⌕</span><input type="search" name="q" placeholder="搜索地图 / 类型 / 作者" autocomplete="off">
+  </form>
+  <div class="sb-label">浏览</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="index.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="label">首页</span></a>
+    <a class="sb-item" href="mc_maps_db.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><span class="label">全部地图</span><small>8,820</small></a>
+    <a class="sb-item" href="daily.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="label">每日推荐</span></a>
+    <a class="sb-item" href="mc_picks.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span class="label">精选推荐</span><small>64</small></a>
+    <a class="sb-item on" href="mc_horror_maps.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.7L14.4 20l-2.4-1.7L9.6 20l-2.3-1.7z"/><circle cx="9.6" cy="10.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="10.4" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="label">恐怖专题</span></a>
+    <a class="sb-item" href="mc_map_portal.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="label">地图站导航</span></a>
+    <a class="sb-item" href="mc_favs.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M12 20.3 5.6 14a4.6 4.6 0 0 1 6.4-6.6l.05.05.05-.05A4.6 4.6 0 0 1 18.4 14z"/></svg></span><span class="label">我的收藏</span></a>
+  </nav>
+  <div class="sb-sep"></div>
+  <div class="sb-label">快捷分类</div>
+  <div class="sb-cats">
+    <a href="mc_maps_db.html?cat=%E6%81%90%E6%80%96">恐怖</a>
+    <a href="mc_maps_db.html?cat=%E5%86%92%E9%99%A9%2F%E5%89%A7%E6%83%85">冒险/剧情</a>
+    <a href="mc_maps_db.html?cat=%E8%A7%A3%E8%B0%9C">解谜</a>
+    <a href="mc_maps_db.html?cat=%E8%B7%91%E9%85%B7">跑酷</a>
+    <a href="mc_maps_db.html?cat=CTM">CTM</a>
+    <a href="mc_maps_db.html?cat=%E5%9F%BA%E5%B2%A9%E7%89%88">基岩版</a>
+  </div>
+  <div class="sb-spot">
+    <div class="t">今日推荐 · Daily Pick</div>
+    <div class="d">每天一张，人工挑过并写推荐语</div>
+    <a href="daily.html">去看看 →</a>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-src"><span>MapCraft</span><span>9Minecraft</span><span>MCPEDL</span><span>MinecraftMaps</span></div>
+    <div class="sb-upd">数据更新 2026-12-12 16:44</div>
+    <div class="sb-collapse" id="sbCollapse"><span>⟨⟨ 收起侧栏</span></div>
+  </div>
+</aside>
+<header>
+  <h1>Minecraft <span>恐怖地图</span> 清单</h1>
+  <div class="sub">数据来源 MapCraft.me（349 张恐怖图）· 整理 <span id="total"></span> 张 · 支持搜索 / 分类 / 版本筛选 · <a href="mc_favs.html" data-fav-link style="color:#e0c56a">★ 收藏 <span data-fav-count>0</span></a></div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜索：名字、关键词、作者、描述…（如 backrooms、FNAF、医院、洋馆）">
+    <select id="ver"><option value="">全部版本</option></select>
+    <select id="ed"><option value="">全部平台</option><option value="Java">Java</option><option value="基岩">基岩</option></select>
+    <select id="mode"><option value="">全部模式</option><option value="双">支持多人</option><option value="单">仅单人</option><option value="?">未标注</option></select>
+    <select id="sort">
+      <option value="cat">按分类排</option>
+      <option value="ver">按版本排（旧→新）</option>
+      <option value="size">按体积排（小→大）</option>
+      <option value="name">按名称排</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%">地图</th>
+        <th>分类</th>
+        <th>模式</th>
+        <th>版本</th>
+        <th>体积</th>
+        <th style="width:90px">平台</th>
+        <th>来源</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="note">
+    <b>怎么用：</b>在搜索框输入关键词即时过滤；点上方分类胶囊只看某一类；按版本/体积排序。<br>
+    <b>下载说明：</b>本站不提供直链下载。标「详情页」的会打开来源网站地图页，点击页面里的 Download 按钮获取；标「去来源站查找」的请前往 MapCraft 首页搜索地图名。<br>
+    <b>安装：</b>解压 zip → 把含 <code>level.dat</code> 的那层文件夹整个丢进 <code>saves</code>（你这台是 <code>D:\.05\Minecraft\.minecraft\versions\1.18.1\saves</code>）→ 进游戏单人世界列表。<br>
+    <b>版本注意：</b>恐怖图大量依赖命令方块，跨版本极易坏档，建议按图上标的版本单独建实例；带内置资源包的图进图黑屏几秒属正常。<br>
+    <b>联机：</b>标注「可联机」的图用你现在的 LAN/穿透进去就行。<br>
+    <b>模式一列：</b><span class="mode dual">支持多人</span> = 作者明确写了多人/合作；<span class="mode solo">仅单人</span> = 作者明确标注单人；<span class="mode unk">未标注</span> = 作者没说明（这类图基本都能单人玩，多人要自己试）。
+  </div>
+</div>
+
+<script src="fav.js"></script>
+<script>
+const DATA = [
+  // ---------- 剧情叙事 ----------
+  {n:"COMPLEXITY", c:"剧情叙事", v:"26.3", s:"13 MB", e:"Java", lang:"英", tags:["5章","约1小时","可联机","原创剧情"],
+   d:"搜索队调查一栋多人失踪的洋馆，原创剧情+对白+独特实体机制，作者做了8年。",
+   u:"https://mapcraft.me/", direct:false, hot:true},
+  {n:"Asleep at the wheel...", c:"剧情叙事", v:"1.20.1", s:"59 MB", e:"Java", lang:"英", tags:["悬疑","慢热","环境叙事"],
+   d:"开车去聚会的路上睡着，撞树醒来后身在一片完全陌生的公路。找线索、猜自己怎么到这的。",
+   u:"https://mapcraft.me/", direct:false, hot:true},
+  {n:"Bones", c:"剧情叙事", v:"1.20.6", s:"44 MB", e:"Java", lang:"英", tags:["洋馆","解谜","约1小时","自带材质"],
+   d:"森林深处废弃洋馆，前主人死因蹊跷，之后进去的人全部失踪。现在轮到你了。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Bloody Revenge", c:"剧情叙事", v:"通用", s:"60 MB", e:"Java", lang:"英", tags:["复仇","热门"],
+   d:"半夜被电话吵醒开局，复仇向剧情。站内长期热门。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Back to School", c:"剧情叙事", v:"通用", s:"60 MB", e:"Java", lang:"英", tags:["校园","凶案","热门"],
+   d:"学校里死了个孩子，你扮演教授 Daniel，一步步查出真相。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Healdale Retreat", c:"剧情叙事", v:"通用", s:"28 MB", e:"Java", lang:"英", tags:["酒店","2005","传闻"],
+   d:"2005 年一家曾经繁华的酒店关门谢客，传闻四起。你要进去看清发生了什么。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Machine for Piglins: Remake", c:"剧情叙事", v:"通用", s:"141 MB", e:"Java", lang:"英", tags:["重制","大体量"],
+   d:"「这个世界是一台机器，一台为猪灵造的机器」。重制版，体量大。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Injustices v1.2", c:"剧情叙事", v:"通用", s:"13 MB", e:"Java", lang:"英", tags:["叙事"],
+   d:"扮演 Michael 的剧情恐怖图，围绕一桩不公展开。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Fragile: Chapter 2", c:"剧情叙事", v:"通用", s:"11 MB", e:"Java", lang:"英", tags:["系列","音效"],
+   d:"Fragile 系列第二章，音效+光影氛围见长，剧情冒险向。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"The Dark Forest (Death of Twisted Mind)", c:"剧情叙事", v:"1.21.3", s:"50 MB", e:"Java", lang:"英", tags:["系列终章","可联机","自定义贴图"],
+   d:"退休调查员 John，被自己造出的怪物缠上。Twisted Mind 系列收官作，含自定义音效贴图与 jumpscare。",
+   u:"https://mapcraft.me/horror-maps/the-dark-forest-death-of-twisted-mind-", direct:false},
+  {n:"GRIEF Reboot | Chapter 1", c:"剧情叙事", v:"1.21.5", s:"59 MB", e:"Java", lang:"英", tags:["心理恐怖","小镇","系列"],
+   d:"Burkesville 小镇：失踪女孩、倒塌的疗养院、扩散的疫病。走进 Mannings 家。",
+   u:"https://mapcraft.me/horror-maps/grief-reboot-chapter-1", direct:false},
+  {n:"She Will Return", c:"剧情叙事", v:"1.21.4", s:"65 MB", e:"Java", lang:"英", tags:["矿洞","解谜"],
+   d:"Alex 在矿洞失踪，Steve 下去找她。解谜+剧情。",
+   u:"https://mapcraft.me/horror-maps/she-will-return", direct:false},
+  {n:"Dark Red", c:"剧情叙事", v:"1.19.3", s:"51 MB", e:"Java", lang:"英", tags:["探险","遗迹"],
+   d:"扮演世界最胆大的探险家：解古迹之谜、面对隐藏危险、寻找失落宝藏。",
+   u:"https://mapcraft.me/horror-maps/dark-red", direct:false},
+  {n:"Nuns Convent 2: The Memories", c:"剧情叙事", v:"26.1.1", s:"20 MB", e:"基岩", lang:"英", tags:["修道院","前传","解谜"],
+   d:"学生 Jack 被修女 Marina 陷害惩罚。逃离她的追杀，挖出修道院埋着的秘密。",
+   u:"https://mapcraft.me/horror-maps/nuns-convent-2-the-memories", direct:false},
+
+  // ---------- 生存追逐 ----------
+  {n:"FRANK'S PLACE", c:"生存追逐", v:"1.19.2", s:"9 MB", e:"Java", lang:"英", tags:["FNAF","5夜","看监控","自带资源包"],
+   d:"在 Frank 家庭餐厅值夜班：看监控、管通风、守门，熬过 5+ 个夜晚，8+ 个玩偶各有自己的 AI。",
+   u:"https://mapcraft.me/", direct:false, hot:true},
+  {n:"POISON", c:"生存追逐", v:"1.16.5", s:"110 MB", e:"Java", lang:"英", tags:["可联机","大体量"],
+   d:"单人或多人恐怖体验，站内长期热门，适合和朋友一起被吓。",
+   u:"https://mapcraft.me/", direct:false, hot:true},
+  {n:"Five Nights at Dreadful's: Sweet Revenge", c:"生存追逐", v:"通用", s:"169 MB", e:"Java", lang:"英", tags:["FNAF","大体量"],
+   d:"Croci 家的家庭岛，老地方还留着些东西。FNAF 风大体积作品。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Cheap House", c:"生存追逐", v:"通用", s:"121 MB", e:"Java", lang:"英", tags:["连环杀手","生存"],
+   d:"城里出现连环杀手，你搬进了一栋便宜得反常的房子。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"KROTHOLE II", c:"生存追逐", v:"通用", s:"88 MB", e:"Java", lang:"英", tags:["城市","系列"],
+   d:"被派到符拉迪沃斯托克，潜进某个地方。系列续作，体量大。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"LOST", c:"生存追逐", v:"1.21.10", s:"5 MB", e:"Java", lang:"英", tags:["杀手","小体积"],
+   d:"「你并不孤单。」一个冷血杀手在这片区域游荡，留下恐怖痕迹和尸体。",
+   u:"https://mapcraft.me/horror-maps/lost", direct:false},
+  {n:"Five Nights at William's 2", c:"生存追逐", v:"1.21.9", s:"95 MB", e:"Java", lang:"英", tags:["FNAF","恐龙乐园","95MB"],
+   d:"在 William 恐龙乐园设施熬 5 夜，有的玩偶只能「看见」你，有的只能「听见」你。",
+   u:"https://mapcraft.me/horror-maps/five-nights-at-william-s-2-born-to-be-scrapped", direct:false},
+  {n:"Haunted House", c:"生存追逐", v:"1.21.131", s:"27 MB", e:"基岩", lang:"英", tags:["jumpscare","解谜"],
+   d:"进入鬼屋，面对密集 jumpscare、解谜，墙上藏着一桩黑暗往事。基岩版。",
+   u:"https://mapcraft.me/horror-maps/haunted-house", direct:false},
+  {n:"Cheap House: Bedrock Edition", c:"生存追逐", v:"基岩", s:"83 MB", e:"基岩", lang:"英", tags:["可联机","生存"],
+   d:"Cheap House 的基岩版，单人/联机都能玩。",
+   u:"https://mapcraft.me/horror-maps/cheap-house-bedrock-edition", direct:false},
+
+  // ---------- 解谜恐怖 ----------
+  {n:"The Hidden Basement", c:"解谜恐怖", v:"通用", s:"2 MB", e:"Java", lang:"英", tags:["短篇","极轻量"],
+   d:"只有 2MB 的地下室解谜恐怖小品，装机成本为零，适合随手开一把。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Injection", c:"解谜恐怖", v:"1.21.5", s:"56 MB", e:"Java", lang:"英", tags:["30分钟","实验室","变异体"],
+   d:"潜入疯狂科学家的设施，阻止他的变异体与机械军团。30 分钟高强度体验。",
+   u:"https://mapcraft.me/horror-maps/injection---a-minecraft-horror-map", direct:false},
+  {n:"The Dark Ship", c:"解谜恐怖", v:"26.1.2", s:"33 MB", e:"Java", lang:"英", tags:["船","海洋"],
+   d:"探索一艘船，解谜、查乘客下落，在海底的东西找到你之前逃出去。",
+   u:"https://mapcraft.me/horror-maps/the-dark-ship", direct:false},
+  {n:"Microphobia (ALPHA/DEMO)", c:"解谜恐怖", v:"1.21.11", s:"4 MB", e:"Java", lang:"英", tags:["灵异调查","短","试玩版"],
+   d:"收集证据、对照名单辨认灵体，待得越久越危险。建议拉满亮度。Demo。",
+   u:"https://mapcraft.me/horror-maps/microphobia-alpha-demo-", direct:false},
+  {n:"Trip to Brennenburg: Remake", c:"解谜恐怖", v:"通用", s:"144 MB", e:"Java", lang:"英", tags:["失忆症风","重制","大体量"],
+   d:"《失忆症》风格的生存恐怖重制版，体量 144MB。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"FrightNight", c:"解谜恐怖", v:"1.8.1", s:"8 MB", e:"Java", lang:"英", tags:["老图","可联机"],
+   d:"1.8 时代的老牌恐怖图，单人/联机都行，想吃「复古恐怖」可以试。",
+   u:"https://mapcraft.me/horror-maps/frightnight---horror-map", direct:false},
+
+  // ---------- 心理氛围 ----------
+  {n:"The Backrooms Archives Vol.1", c:"心理氛围", v:"通用", s:"111 MB", e:"Java", lang:"英", tags:["Backrooms","Kane Pixels","复刻"],
+   d:"复刻 Kane Pixels 的后室系列，完整版 111MB。阈限空间压抑感拉满。",
+   u:"https://mapcraft.me/", direct:false, hot:true},
+  {n:"The Smiling Illusion", c:"心理氛围", v:"通用", s:"27 MB", e:"Java", lang:"英", tags:["心理恐怖"],
+   d:"心理恐怖向，靠认知错位和氛围施压。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"COCHLEA", c:"心理氛围", v:"26.2", s:"11 MB", e:"Java", lang:"英", tags:["Backrooms","科研","系列"],
+   d:"被送进后室，调查失联的科学家与「消耗品」。与 COMPLEXITY 同一作者。",
+   u:"https://mapcraft.me/horror-maps/cochlea", direct:false},
+  {n:"That's Not My House....", c:"心理氛围", v:"1.21.11", s:"3 MB", e:"Java", lang:"英", tags:["21天","异常","小体积"],
+   d:"你自己的家开始「不对劲」：走过熟悉的房间，一旦异常就立刻跑出去。撑 21 天。",
+   u:"https://mapcraft.me/horror-maps/that-s-not-my-house-", direct:false},
+  {n:"Into the Depths", c:"心理氛围", v:"1.8.1", s:"50 MB", e:"Java", lang:"英", tags:["寂静岭","老图"],
+   d:"受《寂静岭》启发的心理恐怖：探索被遗忘的城堡，现实会随你扭曲。",
+   u:"https://mapcraft.me/horror-maps/into-the-depths-by-_forgeuser6848166", direct:false},
+  {n:"INVISIBLE (DEMO)", c:"心理氛围", v:"通用", s:"125 MB", e:"Java", lang:"英", tags:["试玩版","大体量"],
+   d:"「看不见的东西」题材的试玩版，125MB 体量。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Herobrine's Forest", c:"心理氛围", v:"通用", s:"19 MB", e:"Java", lang:"英", tags:["都市传说","森林"],
+   d:"「是你开始的，就得由你结束。」Herobrine 森林题材。",
+   u:"https://mapcraft.me/", direct:false},
+
+  // ---------- 短篇速通 ----------
+  {n:"Scary Nightmare", c:"短篇速通", v:"1.20.1", s:"8 MB", e:"Java", lang:"英", tags:["20分钟","喜剧恐怖"],
+   d:"困在噩梦里的学生 John，20 分钟的小品，含自定义音效与少量 jumpscare。",
+   u:"https://mapcraft.me/horror-maps/scary-nightmare", direct:false},
+  {n:"A Veszett", c:"短篇速通", v:"1.21.11", s:"25 MB", e:"Java", lang:"匈牙利", tags:["高惊吓","慎入"],
+   d:"短而猛，作者自己标注「强刺激、闪烁灯光、jumpscare 密集」，心理承受力强的再上。",
+   u:"https://mapcraft.me/horror-maps/a-veszett", direct:false},
+  {n:"The Maze Of... I don't remember", c:"短篇速通", v:"1.8.1", s:"307 KB", e:"Java", lang:"英", tags:["迷宫","极小"],
+   d:"300KB 的迷宫恐怖图，jumpscare + 怪声，10 分钟一把。",
+   u:"https://mapcraft.me/horror-maps/the-maze-of-i-don-t-remember-horror-", direct:false},
+  {n:"Demon Brain", c:"短篇速通", v:"1.11.2", s:"26 MB", e:"Java", lang:"英", tags:["经典","老图"],
+   d:"「又吵、又高、盯着你、带着怨气、就在你背后。」老牌经典。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"The Elkman Valley", c:"短篇速通", v:"通用", s:"10 MB", e:"Java", lang:"英", tags:["第一人称","冒险"],
+   d:"第一人称单人冒险恐怖，小体量。",
+   u:"https://mapcraft.me/horror-maps/the-elkman-valley", direct:false},
+
+  // ---------- 冒险恐怖 ----------
+  {n:"Zeta Moon", c:"冒险恐怖", v:"基岩", s:"1 MB", e:"基岩", lang:"英", tags:["4-8小时","可联机","致命公司风"],
+   d:"受《致命公司》启发的月球设施冒险：打怪、解谜、管氧气，4-8 小时，可联机。",
+   u:"https://mapcraft.me/horror-maps/zeta-moon", direct:false},
+  {n:"The ClockWorks", c:"冒险恐怖", v:"基岩", s:"5 MB", e:"基岩", lang:"英", tags:["小小噩梦风","6章","双人"],
+   d:"《小小噩梦》风格的 Pendulum City：6 章、3 个结局、32 个成就，支持双人合作。",
+   u:"https://mapcraft.me/horror-maps/the-clockworks", direct:false},
+  {n:"Horrors Massacres", c:"冒险恐怖", v:"26.1", s:"5 MB", e:"基岩", lang:"英", tags:["学校","灵异调查"],
+   d:"灵异调查员 Elisabeth 被困在 Mount Daylight 学校，找人、找线索、别被黑暗先找到。",
+   u:"https://mapcraft.me/horror-maps/horrors-massacres", direct:false},
+  {n:"Bendy and the Ink Machine", c:"冒险恐怖", v:"1.21.10", s:"41 MB", e:"Java", lang:"英", tags:["同人复刻","章节制"],
+   d:"把《班迪与油印机》的诅咒工作室搬进 MC，章节制，第一章已放出。",
+   u:"https://mapcraft.me/horror-maps/bendy-and-the-ink-machine", direct:false},
+  {n:"Siren Head | Lost in the Woods 4", c:"冒险恐怖", v:"通用", s:"16 MB", e:"Java", lang:"英", tags:["都市传说","解谜"],
+   d:"森林里的警笛头，边跑边解谜的系列第 4 作。",
+   u:"https://mapcraft.me/", direct:false},
+  {n:"Park of Ours", c:"冒险恐怖", v:"1.8.1", s:"12 MB", e:"Java", lang:"英", tags:["跑酷","复古"],
+   d:"轻度恐怖 + 跑酷，作者自称新手作，1.8 时代的小品。",
+   u:"https://mapcraft.me/horror-maps/park-of-ours---a-light-horror-parkour-map", direct:false},
+
+  // ---------- 中文地图 ----------
+  {n:"至死不渝的爱", c:"中文地图", v:"中文", s:"—", e:"Java", lang:"中", tags:["B站","国产神作","全支线"],
+   d:"国产恐怖图里口碑最好的一档，剧情+凄美向，B 站有完整解析。下载见视频简介/评论区。",
+   u:"https://search.bilibili.com/all?keyword=%E8%87%B3%E6%AD%BB%E4%B8%8D%E6%B8%9D%E7%9A%84%E7%88%B1%20%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C", direct:false, cn:true},
+  {n:"Stephen's Case · 史蒂芬案", c:"中文地图", v:"中文", s:"—", e:"Java", lang:"中", tags:["B站","沉浸叙事"],
+   d:"沉浸式叙事恐怖，靠氛围而非突脸，B 站有万字解析。",
+   u:"https://search.bilibili.com/all?keyword=%E5%8F%B2%E8%92%82%E8%8A%AC%E6%A1%88%20%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C", direct:false, cn:true},
+  {n:"Poppy Play Time（MC 版）", c:"中文地图", v:"中文", s:"—", e:"Java", lang:"中", tags:["B站","IP移植"],
+   d:"知名 IP 的 MC 移植，惊吓密度高。",
+   u:"https://search.bilibili.com/all?keyword=Poppy%20Play%20Time%20%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C", direct:false, cn:true},
+  {n:"恐怖地下室", c:"中文地图", v:"中文", s:"—", e:"Java", lang:"中", tags:["B站","短篇解谜"],
+   d:"短平快的国产解谜恐怖，一晚能打完。",
+   u:"https://search.bilibili.com/all?keyword=%E6%81%90%E6%80%96%E5%9C%B0%E4%B8%8B%E5%AE%A4%20%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C", direct:false, cn:true}
+];
+
+// 模式：双=作者明确支持多人；单=作者明确标注单人；?=未标注
+const CN = {"COMPLEXITY": "复杂", "Asleep at the wheel...": "方向盘前睡着……", "Bones": "白骨", "Bloody Revenge": "血色复仇", "Back to School": "重返校园", "Healdale Retreat": "希尔德尔度假村", "Machine for Piglins: Remake": "猪灵机器：重制版", "Injustices v1.2": "不义 v1.2", "Fragile: Chapter 2": "脆弱 第二章 1.0", "The Dark Forest (Death of Twisted Mind)": "黑暗森林（扭曲心灵之死）", "GRIEF Reboot | Chapter 1": "GRIEF 重启 第一章", "She Will Return": "她会归来", "Dark Red": "暗红", "Nuns Convent 2: The Memories": "修女修道院 2：回忆", "FRANK'S PLACE": "弗兰克餐厅", "POISON": "毒", "Five Nights at Dreadful's: Sweet Revenge": "恐怖玩偶之夜：甜蜜复仇 1.0", "Cheap House": "廉价小屋 1.0", "KROTHOLE II": "KROTHOLE II 1.0", "LOST": "迷失", "Five Nights at William's 2": "威廉的五夜 3", "Haunted House": "鬼屋", "Cheap House: Bedrock Edition": "廉价小屋（基岩版）", "The Hidden Basement": "隐藏地下室 1.0", "Injection": "注入：恐怖解谜", "The Dark Ship": "黑船", "Microphobia (ALPHA/DEMO)": "微恐惧（测试版）", "Trip to Brennenburg: Remake": "布伦嫩堡之旅：重制版 1.4", "FrightNight": "惊魂夜恐怖地图", "The Backrooms Archives Vol.1": "后室档案 第一卷 1.0", "The Smiling Illusion": "微笑幻象 1.0", "COCHLEA": "耳蜗", "That's Not My House....": "这不是我的家……", "Into the Depths": "深入深渊", "INVISIBLE (DEMO)": "隐形（试玩版）1.01", "Herobrine's Forest": "Herobrine 的森林 1.0", "Scary Nightmare": "恐怖噩梦", "A Veszett": "迷失者", "The Maze Of... I don't remember": "记不起名字的迷宫（恐怖）", "Demon Brain": "恶魔大脑", "The Elkman Valley": "麋鹿人山谷", "Zeta Moon": "泽塔月球", "The ClockWorks": "钟表机关城", "Horrors Massacres": "恐怖屠戮", "Bendy and the Ink Machine": "班迪与油墨机", "Siren Head | Lost in the Woods 4": "警笛头：迷失森林 4 1.0", "Park of Ours": "我们的公园：轻恐怖跑酷", "至死不渝的爱": "至死不渝的爱", "Stephen's Case · 史蒂芬案": "斯蒂芬的案子 1.0", "Poppy Play Time（MC 版）": "Poppy Play Time（MC 版）", "恐怖地下室": "恐怖地下室"};
+const MODE = {
+  "COMPLEXITY":"双", "POISON":"双", "The Dark Forest (Death of Twisted Mind)":"双",
+  "Zeta Moon":"双", "The ClockWorks":"双", "Cheap House: Bedrock Edition":"双",
+  "FrightNight":"双", "Bones":"单", "The Elkman Valley":"单",
+  "Siren Head | Lost in the Woods 4":"单"
+};
+const modeOf = d => MODE[d.n] || "?";
+const MODE_TXT = { "双":"支持多人", "单":"仅单人", "?":"未标注" };
+
+const state = { q:"", cat:"全部", ver:"", ed:"", mode:"", sort:"cat", onlyDirect:false };
+const attr = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+
+const cats = ["全部", ...Array.from(new Set(DATA.map(d=>d.c)))];
+const versions = Array.from(new Set(DATA.map(d=>d.v).filter(v=>v && v!=="通用" && v!=="中文")));
+versions.sort((a,b)=>{
+  const pa=a.split('.').map(Number), pb=b.split('.').map(Number);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){ const x=pa[i]||0,y=pb[i]||0; if(x!==y) return x-y; }
+  return 0;
+});
+
+document.getElementById("total").textContent = DATA.length;
+const verSel = document.getElementById("ver");
+versions.forEach(v=>{ const o=document.createElement("option"); o.value=v; o.textContent=v; verSel.appendChild(o); });
+
+const chips = document.getElementById("chips");
+cats.forEach(c=>{
+  const el=document.createElement("div");
+  el.className="chip"+(c==="全部"?" on":"");
+  el.textContent=c+" ("+DATA.filter(d=>c==="全部"||d.c===c).length+")";
+  el.onclick=()=>{ state.cat=c; [...chips.children].forEach(x=>x.classList.remove("on")); el.classList.add("on"); render(); };
+  chips.appendChild(el);
+});
+
+function sizeMB(s){
+  if(!s||s==="—") return -1;
+  const n=parseFloat(s); return /GB/i.test(s)? n*1024 : n;
+}
+
+function render(){
+  const q=state.q.trim().toLowerCase();
+  let rows=DATA.filter(d=>{
+    if(state.cat!=="全部" && d.c!==state.cat) return false;
+    if(state.ver && d.v!==state.ver) return false;
+    if(state.ed && d.e!==state.ed) return false;
+    if(state.mode && modeOf(d)!==state.mode) return false;
+    if(state.onlyDirect && !d.direct) return false;
+    if(!q) return true;
+    const hay=((CN[d.n]||d.n)+" "+d.n+" "+d.c+" "+d.v+" "+(d.tags||[]).join(" ")+" "+d.d+" "+(d.lang||"")+" "+MODE_TXT[modeOf(d)]).toLowerCase();
+    return q.split(/\s+/).every(t=>hay.includes(t));
+  });
+
+  const cmp={
+    cat:(a,b)=> a.c===b.c? a.n.localeCompare(b.n) : a.c.localeCompare(b.c,"zh"),
+    ver:(a,b)=>{
+      const pa=String(a.v).split('.').map(Number), pb=String(b.v).split('.').map(Number);
+      for(let i=0;i<Math.max(pa.length,pb.length);i++){ const x=pa[i]||0,y=pb[i]||0; if(x!==y) return x-y; }
+      return a.n.localeCompare(b.n);
+    },
+    size:(a,b)=> sizeMB(a.s)-sizeMB(b.s),
+    name:(a,b)=> a.n.localeCompare(b.n)
+  }[state.sort];
+  rows.sort(cmp);
+
+  document.getElementById("count").textContent = "显示 "+rows.length+" / "+DATA.length+" 张";
+
+  const tb=document.getElementById("rows");
+  tb.innerHTML = rows.map(d=>`
+    <tr>
+      <td>
+        <div class="name"><a href="${d.u}" target="_blank" rel="noopener" title="${d.n}">${CN[d.n]||d.n}</a>${CN[d.n]?`<span class="en">${d.n}</span>`:''}${d.hot?'<span class="hot">★热门</span>':''}</div>
+        <div class="desc">${d.d}</div>
+        <div class="col-tags">${(d.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+      </td>
+      <td>${d.c}</td>
+      <td><span class="mode ${modeOf(d)==="双"?"dual":modeOf(d)==="单"?"solo":"unk"}">${MODE_TXT[modeOf(d)]}</span></td>
+      <td class="ver">${d.v}</td>
+      <td class="size">${d.s}</td>
+      <td><span class="pill ${d.e==="Java"?"java":"bed"}">${d.e}</span></td>
+      <td class="dl">
+        <a class="page" href="${d.u}" target="_blank" rel="noopener">
+          ${d.cn?"B站搜":(d.u==="https://mapcraft.me/"?"去来源站查找":"详情页")}
+        </a>
+        <input class="urlinput" readonly value="${d.u}" onclick="this.select()" title="点一下全选，Ctrl+C 复制">
+        <button class="fav btn-inline" data-fav data-id="${attr(d.u)}" data-t="${attr(d.n)}" data-c="${attr(d.c)}" data-v="${attr(d.v)}" data-s="${attr(d.s)}" data-il="" data-vw="0">☆</button>
+      </td>
+    </tr>`).join("");
+
+  if(!rows.length){
+    tb.innerHTML = '<tr><td colspan="7" style="padding:26px;color:#8b94a5">没有匹配的地图，换个关键词试试（比如 backrooms / FNAF / 医院 / 洋馆 / 联机）</td></tr>';
+  }
+}
+
+document.getElementById("q").addEventListener("input", e=>{ state.q=e.target.value; render(); });
+verSel.addEventListener("change", e=>{ state.ver=e.target.value; render(); });
+document.getElementById("ed").addEventListener("change", e=>{ state.ed=e.target.value; render(); });
+document.getElementById("mode").addEventListener("change", e=>{ state.mode=e.target.value; render(); });
+document.getElementById("sort").addEventListener("change", e=>{ state.sort=e.target.value; render(); });
+const odBtn=document.getElementById("onlyDirect")||{addEventListener(){},style:{}};
+odBtn.addEventListener("click", ()=>{
+  state.onlyDirect=!state.onlyDirect;
+  odBtn.style.background = state.onlyDirect? "#c0392b":"";
+  odBtn.style.borderColor = state.onlyDirect? "#c0392b":"";
+  odBtn.style.color = state.onlyDirect? "#fff":"";
+  render();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="/" && document.activeElement.id!=="q"){ e.preventDefault(); document.getElementById("q").focus(); }});
+
+render();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  var b=document.getElementById('sbBurger'), s=document.getElementById('sbScrim');
+  function open(v){document.body.classList.toggle('sb-open',v);}
+  if(b) b.addEventListener('click',function(){open(!document.body.classList.contains('sb-open'));});
+  if(s) s.addEventListener('click',function(){open(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
+  var c=document.getElementById('sbCollapse');
+  if(c) c.addEventListener('click',function(){
+    var m=document.body.classList.toggle('sb-mini');
+    try{localStorage.setItem('mc_shell_mini',m?'1':'0');}catch(e){}
+  });
+  var fav=document.querySelectorAll('[data-fav-count]');
+  function syncFav(){
+    try{
+      var raw=localStorage.getItem('mc_favs_v1'); var arr=raw?JSON.parse(raw):[]; if(!Array.isArray(arr))arr=[];
+      fav.forEach(function(el){el.textContent=arr.length;});
+    }catch(e){}
+  }
+  syncFav(); window.addEventListener('storage',syncFav);
+})();
+</script>
+<footer class="site-disclaimer" style="margin:48px 16px 0;padding:20px 16px 36px;border-top:1px solid #2a3140;color:#8b94a5;font-size:12px;line-height:1.8;text-align:center">
+  <p style="margin:0 0 8px"><b>免责声明</b></p>
+  <p style="margin:0 0 6px">本站（ZCG MAP）是个人非商业的 Minecraft 地图索引站点，与 Mojang Studios、Microsoft 没有任何关联，也未获得其认可或赞助。Minecraft 是 Mojang Synergies AB 的商标。</p>
+  <p style="margin:0 0 6px">站内地图的名称、简介、作者信息、预览图及下载资源的版权归各自作者与来源网站所有。数据与预览图整理自 MapCraft、9Minecraft、MCPEDL、MinecraftMaps 等公开页面，仅供学习交流与索引展示。</p>
+  <p style="margin:0 0 6px">本站不提供地图直链下载，所有下载入口均跳转至来源网站页面；地图预览图均通过来源网站外链展示，本站仅保留分类占位图与站点图标。如您认为本站内容侵犯了您的权益，请通过 <a href="https://github.com/doradoragod/mc-maps/issues" target="_blank" rel="noopener" style="color:#9fc4ff">GitHub Issues</a> 告知并提供相关链接，核实后会尽快删除或下架相关内容。</p>
+  <p style="margin:0">中文解读与推荐语为本站原创，转载请注明来源。</p>
+</footer>
+</body>
+</html>

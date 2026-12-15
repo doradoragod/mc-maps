@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的收藏 · ZCG MAP</title>
+<style>
+  :root{--bg:#0b0d11;--panel:#14171d;--line:#262b34;--txt:#e6e8ee;--dim:#98a1b0;--acc:#2e7d32;--acc2:#4caf50;--gold:#d4a017}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  a{color:inherit}
+  header{padding:26px 24px 18px;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 320px at 50% -90px,#2a2412,#0b0d11 72%)}
+  h1{margin:0;font-size:26px}
+  h1 b{color:#ffd76a}
+  .sub{color:var(--dim);font-size:12.5px;margin-top:5px}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .nav a,.nav button{padding:7px 14px;border-radius:9px;border:1px solid #2c323c;background:#12151a;
+    color:#b9c2cf;text-decoration:none;font-size:13px;cursor:pointer}
+  .nav a:hover,.nav button:hover{border-color:var(--acc2);color:#fff}
+  .nav button.danger:hover{border-color:#c0392b;color:#ff9b8f}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 22px 80px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;color:var(--dim);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+  .card:hover{border-color:#3c4a57}
+  .thumb{display:block;height:126px;background:#0f1216;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .noimg{height:100%;display:flex;align-items:center;justify-content:center;color:#3f4754;font-size:11px}
+  .mb{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .mt{color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;line-height:1.35;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mt:hover{color:#ffd76a}
+  .orig{color:#7d8797;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mm{display:flex;gap:8px;flex-wrap:wrap;color:#8b94a5;font-size:11.5px}
+  .mm .vw{color:#d8b98a}
+  .mbtns{display:flex;gap:6px;margin-top:auto}
+  .btn{flex:1;text-align:center;padding:5px 8px;border-radius:7px;text-decoration:none;font-size:12px;
+    border:1px solid transparent;cursor:pointer;background:none;font-family:inherit}
+  .btn.dl{background:#153d27;color:#7ee2a8;border-color:#1f6b41}
+  .btn.dl:hover{background:#1b5c3a}
+  .btn.gh{background:#1b2230;color:#9fc4ff;border-color:#2c3d5e}
+  .btn.gh:hover{background:#243050}
+  .btn.rm{background:#2a1515;color:#ff9b8f;border-color:#5c2620}
+  .btn.rm:hover{background:#3a1a1a}
+  .empty{text-align:center;padding:60px 20px;color:#7d8797}
+  .empty b{display:block;color:#e6e8ee;font-size:17px;margin-bottom:8px}
+  .empty a{color:#9fc4ff}
+  textarea{width:100%;height:120px;background:#0f1219;color:#c9d1d9;border:1px solid var(--line);
+    border-radius:8px;padding:10px;font-family:Consolas,monospace;font-size:12px;margin-top:8px}
+  .imp{display:none;margin-top:12px}
+  .imp.on{display:block}
+</style>
+<link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="收藏的地图保存在本机浏览器，可导出 JSON 备份。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="我的收藏 · ZCG MAP"><meta property="og:description" content="收藏的地图保存在本机浏览器，可导出 JSON 备份。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><style id="mc-shell-css">
+/* ============ 拟态玻璃侧栏 · 统一外壳 ============ */
+html { background:#07080c; }
+body{
+  background:
+    radial-gradient(900px 520px at 6% -8%, rgba(123,86,255,.20), transparent 62%),
+    radial-gradient(820px 460px at 96% 108%, rgba(46,168,148,.13), transparent 62%),
+    #0a0c12 !important;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:-12%; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(440px 440px at 16% 24%, rgba(138,92,246,.16), transparent 70%),
+    radial-gradient(400px 400px at 84% 76%, rgba(64,196,172,.10), transparent 70%);
+  filter:blur(14px);
+}
+body > *{ position:relative; z-index:1; }
+#mcSidebar{
+  position:fixed; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; z-index:60; left:16px; top:16px; bottom:16px; width:262px;
+  display:flex; flex-direction:column; padding:16px 14px 12px; border-radius:24px;
+  background:linear-gradient(160deg, rgba(46,50,68,.62), rgba(13,15,23,.74));
+  backdrop-filter: blur(28px) saturate(165%); -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow: 0 30px 70px rgba(0,0,0,.62), 0 2px 0 rgba(255,255,255,.04) inset,
+              inset 0 1px 0 rgba(255,255,255,.10), inset 0 -22px 44px rgba(0,0,0,.28);
+  transition: width .34s cubic-bezier(.4,.15,.2,1), transform .34s cubic-bezier(.4,.15,.2,1);
+  overflow:hidden;
+}
+#mcSidebar::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,0) 36%,
+             rgba(255,255,255,0) 64%, rgba(255,255,255,.05));
+  opacity:.6;
+}
+.sb-brand{display:flex; align-items:center; gap:11px; text-decoration:none; padding:4px 6px 12px; flex:0 0 auto}
+.sb-brand:hover{text-decoration:none}
+.sb-logo{
+  width:40px; height:40px; flex:0 0 auto; border-radius:13px; display:grid; place-items:center; font-size:19px;
+  background:linear-gradient(145deg,#2c2349,#151022);
+  box-shadow:6px 6px 14px rgba(0,0,0,.6), -4px -4px 10px rgba(255,255,255,.06),
+             0 0 0 1px rgba(155,124,240,.25) inset;
+}
+.sb-name{font-weight:800; font-size:15.5px; color:#fff; letter-spacing:.4px; white-space:nowrap; line-height:1.25}
+.sb-name em{font-style:normal; color:#a78bfa}
+.sb-sub{font-size:10.5px; color:#7f8a9f; white-space:nowrap; margin-top:1px}
+.sb-search{position:relative; flex:0 0 auto; margin:0 2px 10px}
+.sb-search input{
+  width:100%; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.06); outline:none;
+  background:#0d1017; color:#e6e9f0; font-size:12.5px; padding:0 12px 0 33px; font-family:inherit;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), inset -3px -3px 8px rgba(255,255,255,.03);
+}
+.sb-search input::placeholder{color:#68718a}
+.sb-search input:focus{border-color:rgba(155,124,240,.55); box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), 0 0 0 3px rgba(122,79,216,.18)}
+.sb-search span{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#7a86a2; font-size:14px; pointer-events:none}
+.sb-label{font-size:10px; letter-spacing:1.8px; color:#69738c; padding:6px 8px 5px; flex:0 0 auto}
+.sb-nav{display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-item{
+  display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:13px;
+  color:#c3cbdb; text-decoration:none; font-size:13.5px; position:relative; overflow:hidden;
+  background:linear-gradient(145deg, rgba(39,43,59,.60), rgba(18,21,31,.60));
+  box-shadow:5px 5px 13px rgba(0,0,0,.48), -3px -3px 9px rgba(255,255,255,.035),
+             inset 0 0 0 1px rgba(255,255,255,.03);
+  transition: transform .16s, box-shadow .16s, color .16s;
+  white-space:nowrap;
+}
+.sb-item:hover{
+  color:#fff; text-decoration:none; transform:translateX(2px);
+  box-shadow:6px 7px 17px rgba(0,0,0,.52), -3px -3px 9px rgba(255,255,255,.05),
+             inset 0 0 0 1px rgba(155,124,240,.35);
+}
+.sb-item.on{
+  color:#fff; background:linear-gradient(145deg,#2e2557,#1a1531);
+  box-shadow: inset 5px 5px 13px rgba(0,0,0,.6), inset -4px -4px 10px rgba(255,255,255,.05),
+             0 0 0 1px rgba(155,124,240,.5), 0 8px 26px rgba(122,79,216,.30);
+}
+.sb-item.on::before{
+  content:""; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#c4b5fd,#8b5cf6); box-shadow:0 0 12px rgba(139,92,246,.9);
+}
+.sb-ico{width:20px; text-align:center; flex:0 0 auto; display:grid; place-items:center; opacity:.92}
+.sb-ico svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.sb-item.on .sb-ico{color:#d8ccff; opacity:1}
+.sb-item:hover .sb-ico{color:#fff}
+.sb-spot{
+  margin:auto 4px 0; padding:12px 13px; border-radius:14px; flex:0 0 auto;
+  background:linear-gradient(150deg, rgba(122,79,216,.20), rgba(20,23,33,.55));
+  border:1px solid rgba(155,124,240,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 5px 5px 14px rgba(0,0,0,.4);
+}
+.sb-spot .t{font-size:12px; color:#d9cdfb; font-weight:700; letter-spacing:.3px}
+.sb-spot .d{font-size:11px; color:#8d97ab; margin-top:2px}
+.sb-spot a{display:inline-block; margin-top:8px; font-size:11.5px; color:#c4b5fd}
+.sb-spot a:hover{color:#fff}
+.sb-item .label{flex:1 1 auto; overflow:hidden; text-overflow:ellipsis}
+.sb-item small{
+  font-size:10px; color:#9aa4b7; background:rgba(0,0,0,.4); padding:1px 7px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.sb-sep{height:1px; margin:10px 4px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent); flex:0 0 auto}
+.sb-cats{display:flex; flex-wrap:wrap; gap:6px; padding:0 4px; flex:0 0 auto}
+.sb-cats a{
+  font-size:11px; color:#a9b3c6; text-decoration:none; padding:3px 9px; border-radius:999px;
+  background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.055);
+  box-shadow:3px 3px 8px rgba(0,0,0,.35);
+  transition:.16s;
+}
+.sb-cats a:hover{color:#fff; border-color:rgba(155,124,240,.45); text-decoration:none}
+.sb-foot{margin-top:10px; padding-top:12px; display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-src{display:flex; flex-wrap:wrap; gap:5px; padding:0 2px}
+.sb-src span{font-size:10px; color:#9aa4b7; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); padding:1px 7px; border-radius:999px}
+.sb-upd{font-size:10px; color:#5f6a7d; padding:0 4px; white-space:nowrap}
+.sb-collapse{
+  display:flex; align-items:center; justify-content:center; gap:6px; height:32px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.07); color:#9aa4b7; font-size:11.5px;
+  background:linear-gradient(145deg,rgba(41,45,61,.6),rgba(17,20,29,.6));
+  box-shadow:4px 4px 11px rgba(0,0,0,.48), -3px -3px 8px rgba(255,255,255,.03);
+  transition:.16s;
+}
+.sb-collapse:hover{color:#d7ccff; border-color:rgba(155,124,240,.4)}
+@media (min-width:1001px){ body{ padding-left:298px !important; } }
+@media (min-width:1001px){ body.sb-mini{ padding-left:112px !important; } }
+body.sb-mini #mcSidebar{ width:78px; padding:16px 11px 12px; }
+body.sb-mini .sb-brand{ justify-content:center; padding:4px 0 12px }
+body.sb-mini .sb-brand > div:last-child,
+body.sb-mini .sb-search,
+body.sb-mini .sb-label,
+body.sb-mini .sb-item .label,
+body.sb-mini .sb-item small,
+body.sb-mini .sb-cats,
+body.sb-mini .sb-spot,
+body.sb-mini .sb-src,
+body.sb-mini .sb-upd,
+body.sb-mini .sb-collapse span{ display:none; }
+body.sb-mini .sb-item{ justify-content:center; padding:11px 0; }
+body.sb-mini .sb-collapse{ font-size:0; }
+#sbBurger{
+  position:fixed; left:14px; top:14px; z-index:70; width:44px; height:44px; border-radius:14px;
+  display:none; align-items:center; justify-content:center; cursor:pointer; color:#e6e9f0; font-size:18px;
+  background:rgba(24,27,38,.72); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+#sbScrim{position:fixed; inset:0; z-index:55; background:rgba(4,5,9,.55); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .25s}
+@media (max-height:820px){ .sb-spot{display:none} }
+@media (max-width:1000px){
+  body{ padding-left:0 !important; }
+  #mcSidebar{ left:0; top:0; bottom:0; width:286px; border-radius:0 24px 24px 0; transform:translateX(-108%); }
+  body.sb-open #mcSidebar{ transform:none; }
+  body.sb-open #sbScrim{ opacity:1; pointer-events:auto; }
+  #sbBurger{ display:flex; }
+  body.sb-open{ overflow:hidden; }
+}
+
+body{ overflow-x:hidden; }
+@media (max-width:1000px){
+  .search, .search input{ max-width:100%; min-width:0; }
+  .search input{ flex:1 1 auto; }
+}
+/* 旧导航让位 */
+body[data-page="home"] .nav,
+body[data-page="picks"] .nav{ display:none !important; }
+body[data-page="daily"] .top{ display:none !important; }
+body[data-page="favs"] header .nav a{ display:none !important; }
+</style>
+</head>
+<body><script>document.body.setAttribute("data-page","favs");try{if(localStorage.getItem("mc_shell_mini")==="1")document.body.classList.add("sb-mini");}catch(e){}</script>
+<button id="sbBurger" aria-label="打开菜单">☰</button>
+<div id="sbScrim"></div>
+<aside id="mcSidebar" aria-label="站点导航">
+  <a class="sb-brand" href="index.html">
+    <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="sbgrad" x1="4" y1="3" x2="20" y2="21"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M12 3 20 7.4v9.2L12 21 4 16.6V7.4z" fill="rgba(124,58,237,.22)" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 7.4 12 12l8-4.6M12 12v9" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></div>
+    <div><div class="sb-name">ZCG <em>MAP</em></div><div class="sb-sub">Minecraft 地图库 · 8,820 张</div></div>
+  </a>
+  <form class="sb-search" action="mc_maps_db.html" method="get">
+    <span>⌕</span><input type="search" name="q" placeholder="搜索地图 / 类型 / 作者" autocomplete="off">
+  </form>
+  <div class="sb-label">浏览</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="index.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="label">首页</span></a>
+    <a class="sb-item" href="mc_maps_db.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><span class="label">全部地图</span><small>8,820</small></a>
+    <a class="sb-item" href="daily.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="label">每日推荐</span></a>
+    <a class="sb-item" href="mc_picks.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span class="label">精选推荐</span><small>64</small></a>
+    <a class="sb-item" href="mc_horror_maps.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.7L14.4 20l-2.4-1.7L9.6 20l-2.3-1.7z"/><circle cx="9.6" cy="10.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="10.4" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="label">恐怖专题</span></a>
+    <a class="sb-item" href="mc_map_portal.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="label">地图站导航</span></a>
+    <a class="sb-item on" href="mc_favs.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M12 20.3 5.6 14a4.6 4.6 0 0 1 6.4-6.6l.05.05.05-.05A4.6 4.6 0 0 1 18.4 14z"/></svg></span><span class="label">我的收藏</span></a>
+  </nav>
+  <div class="sb-sep"></div>
+  <div class="sb-label">快捷分类</div>
+  <div class="sb-cats">
+    <a href="mc_maps_db.html?cat=%E6%81%90%E6%80%96">恐怖</a>
+    <a href="mc_maps_db.html?cat=%E5%86%92%E9%99%A9%2F%E5%89%A7%E6%83%85">冒险/剧情</a>
+    <a href="mc_maps_db.html?cat=%E8%A7%A3%E8%B0%9C">解谜</a>
+    <a href="mc_maps_db.html?cat=%E8%B7%91%E9%85%B7">跑酷</a>
+    <a href="mc_maps_db.html?cat=CTM">CTM</a>
+    <a href="mc_maps_db.html?cat=%E5%9F%BA%E5%B2%A9%E7%89%88">基岩版</a>
+  </div>
+  <div class="sb-spot">
+    <div class="t">今日推荐 · Daily Pick</div>
+    <div class="d">每天一张，人工挑过并写推荐语</div>
+    <a href="daily.html">去看看 →</a>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-src"><span>MapCraft</span><span>9Minecraft</span><span>MCPEDL</span><span>MinecraftMaps</span></div>
+    <div class="sb-upd">数据更新 2026-12-12 16:44</div>
+    <div class="sb-collapse" id="sbCollapse"><span>⟨⟨ 收起侧栏</span></div>
+  </div>
+</aside>
+
+<header>
+  <h1>我的收藏 <b>·</b> <span id="cnt">0</span> 张</h1>
+  <div class="sub">数据保存在本机浏览器（localStorage），换设备/清缓存会丢，重要时请用「导出」备份。</div>
+  <div class="nav">
+    <a href="index.html">← 首页</a>
+    <a href="mc_picks.html">精选推荐</a>
+    <a href="mc_maps_db.html">完整库</a>
+    <a href="mc_horror_maps.html">恐怖专页</a>
+    <button id="exp">导出 JSON</button>
+    <button id="impBtn">导入 JSON</button>
+    <button id="clr" class="danger">清空收藏</button>
+  </div>
+  <div class="imp" id="impBox">
+    <textarea id="impTxt" placeholder="把导出的 JSON 粘贴到这里，然后点「确认导入」"></textarea>
+    <div style="margin-top:6px;display:flex;gap:8px">
+      <button class="nav button" id="impOk" style="padding:7px 14px;border-radius:9px;border:1px solid #2c323c;background:#12151a;color:#b9c2cf;cursor:pointer">确认导入</button>
+      <span style="color:#7d8797;font-size:12px;align-self:center">同名（同链接）的条目会自动去重</span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="bar"><span id="hint"></span></div>
+  <div id="list"></div>
+</div>
+
+<script src="fav.js"></script>
+<script>
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const items = MCFav.read();
+  document.getElementById("cnt").textContent = items.length;
+  document.getElementById("hint").textContent = items.length ? "按收藏时间倒序（最新在前）" : "";
+  const box = document.getElementById("list");
+  if(!items.length){
+    box.innerHTML = `<div class="empty"><b>还没有收藏任何地图</b>
+      去 <a href="index.html">首页</a> 或 <a href="mc_picks.html">精选推荐</a>，点卡片右上角的 ☆ 就能收藏。</div>`;
+    return;
+  }
+  box.className = "grid";
+  box.innerHTML = items.map(d=>{
+    const _ext = /^https?:\/\//i.test(d.i || "") ? d.i : ""; const img = _ext ? `<img loading="lazy" src="${_ext}" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.src='mc_maps_img/${d.il || ""}'">` : d.il ? `<img loading="lazy" src="mc_maps_img/${d.il}" alt="">` : `<div class="noimg">无图</div>`;
+    const dl = "";
+    return `<div class="card">
+      <a class="thumb" href="${d.u}" target="_blank" rel="noopener">${img}</a>
+      <div class="mb">
+        <a class="mt" href="${d.u}" target="_blank" rel="noopener">${esc(d.cn||d.t)}</a>
+        ${d.cn?`<div class="orig">${esc(d.t)}</div>`:""}
+        <div class="mm">
+          ${d.c?`<span>${esc(d.c)}</span>`:""}
+          ${d.v?`<span>v${esc(d.v)}</span>`:""}
+          ${d.s?`<span>${esc(d.s)}</span>`:""}
+          ${d.vw?`<span class="vw">👁 ${Number(d.vw).toLocaleString()}</span>`:""}
+        </div>
+        <div class="mbtns">${dl}
+          <a class="btn gh" href="${d.u}" target="_blank" rel="noopener">详情</a>
+          <button class="btn rm" data-remove="${esc(d.u)}">移除</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-remove]");
+  if(b){ MCFav.remove(b.dataset.remove); render(); }
+});
+
+document.getElementById("exp").onclick = ()=>{
+  const blob = new Blob([JSON.stringify(MCFav.read(), null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "minecraft-favorites.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+};
+
+document.getElementById("impBtn").onclick = ()=>{
+  document.getElementById("impBox").classList.toggle("on");
+};
+
+document.getElementById("impOk").onclick = ()=>{
+  try{
+    const arr = JSON.parse(document.getElementById("impTxt").value);
+    if(!Array.isArray(arr)) throw new Error("不是数组");
+    const cur = MCFav.read();
+    const map = new Map(cur.map(x=>[x.u,x]));
+    arr.forEach(x=>{ if(x && x.u) map.set(x.u, x); });
+    const merged = Array.from(map.values());
+    localStorage.setItem(MCFav.KEY, JSON.stringify(merged));
+    MCFav.sync(); render();
+    document.getElementById("impBox").classList.remove("on");
+  }catch(err){ alert("导入失败：" + err.message); }
+};
+
+document.getElementById("clr").onclick = ()=>{
+  if(confirm("确定清空全部收藏？此操作不可恢复。")){
+    localStorage.setItem(MCFav.KEY, "[]");
+    MCFav.sync(); render();
+  }
+};
+
+// 收藏页里移除后同步
+const _rm = MCFav.remove;
+MCFav.remove = id => { _rm(id); render(); };
+
+render();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById('sbBurger'), s=document.getElementById('sbScrim');
+  function open(v){document.body.classList.toggle('sb-open',v);}
+  if(b) b.addEventListener('click',function(){open(!document.body.classList.contains('sb-open'));});
+  if(s) s.addEventListener('click',function(){open(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
+  var c=document.getElementById('sbCollapse');
+  if(c) c.addEventListener('click',function(){
+    var m=document.body.classList.toggle('sb-mini');
+    try{localStorage.setItem('mc_shell_mini',m?'1':'0');}catch(e){}
+  });
+  var fav=document.querySelectorAll('[data-fav-count]');
+  function syncFav(){
+    try{
+      var raw=localStorage.getItem('mc_favs_v1'); var arr=raw?JSON.parse(raw):[]; if(!Array.isArray(arr))arr=[];
+      fav.forEach(function(el){el.textContent=arr.length;});
+    }catch(e){}
+  }
+  syncFav(); window.addEventListener('storage',syncFav);
+})();
+</script>
+<footer class="site-disclaimer" style="margin:48px 16px 0;padding:20px 16px 36px;border-top:1px solid #2a3140;color:#8b94a5;font-size:12px;line-height:1.8;text-align:center">
+  <p style="margin:0 0 8px"><b>免责声明</b></p>
+  <p style="margin:0 0 6px">本站（ZCG MAP）是个人非商业的 Minecraft 地图索引站点，与 Mojang Studios、Microsoft 没有任何关联，也未获得其认可或赞助。Minecraft 是 Mojang Synergies AB 的商标。</p>
+  <p style="margin:0 0 6px">站内地图的名称、简介、作者信息、预览图及下载资源的版权归各自作者与来源网站所有。数据与预览图整理自 MapCraft、9Minecraft、MCPEDL、MinecraftMaps 等公开页面，仅供学习交流与索引展示。</p>
+  <p style="margin:0 0 6px">本站不提供地图直链下载，所有下载入口均跳转至来源网站页面；地图预览图均通过来源网站外链展示，本站仅保留分类占位图与站点图标。如您认为本站内容侵犯了您的权益，请通过 <a href="https://github.com/doradoragod/mc-maps/issues" target="_blank" rel="noopener" style="color:#9fc4ff">GitHub Issues</a> 告知并提供相关链接，核实后会尽快删除或下架相关内容。</p>
+  <p style="margin:0">中文解读与推荐语为本站原创，转载请注明来源。</p>
+</footer>
+</body>
+</html>

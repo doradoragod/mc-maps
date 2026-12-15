@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft 地图站导航 · 分类目录</title>
+<style>
+  :root{
+    --bg:#0d0f13;--panel:#15181e;--panel2:#1b1f26;--line:#282d36;--txt:#e6e8ee;
+    --dim:#98a1b0;--acc:#2e7d32;--acc2:#4caf50;--gold:#d4a017;--blue:#4a90d9;--red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{padding:20px 24px 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12251a,#0d0f13 90%)}
+  h1{margin:0;font-size:21px}
+  h1 b{color:var(--acc2)}
+  .sub{color:var(--dim);font-size:12.5px;margin:4px 0 14px}
+  .wrap{max-width:1560px;margin:0 auto;padding:16px 24px 60px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{padding:9px 16px;border-radius:10px 10px 0 0;background:var(--panel);color:var(--dim);
+       cursor:pointer;border:1px solid var(--line);border-bottom:none;font-size:13.5px;user-select:none}
+  .tab.on{background:var(--panel2);color:#fff;border-color:var(--acc)}
+  .pane{display:none}
+  .pane.on{display:block}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 14px}
+  input[type=search]{flex:1 1 340px;min-width:220px;padding:10px 13px;border-radius:9px;
+    border:1px solid var(--line);background:var(--panel);color:var(--txt);outline:none;font-size:14px}
+  input[type=search]:focus{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(76,175,80,.16)}
+  .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+        color:var(--dim);cursor:pointer;font-size:12.5px;user-select:none}
+  .chip:hover{color:#fff;border-color:var(--acc2)}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .count{color:var(--dim);font-size:12px;margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card:hover{border-color:#3a4652}
+  .card h3{margin:0 0 2px;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h3 a{color:#fff;text-decoration:none;border-bottom:1px dotted #555}
+  .card h3 a:hover{color:var(--acc2)}
+  .tagline{color:var(--dim);font-size:12.5px;margin-bottom:8px}
+  .badge{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid #333;color:#9aa;white-space:nowrap}
+  .badge.cn{color:#ffb877;border-color:#5b4327;background:#2a2015}
+  .badge.intl{color:#8fb8e8;border-color:#2c3d5e;background:#1a2230}
+  .badge.spec{color:#8fd0a8;border-color:#2b4d38;background:#16241c}
+  .badge.warn{color:#e0c56a;border-color:#5a4a20;background:#2a2412}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .links a{padding:4px 10px;border-radius:7px;background:#1c2333;color:#9fc4ff;
+           border:1px solid #2c3d5e;text-decoration:none;font-size:12px;white-space:nowrap}
+  .links a:hover{background:#243050;color:#cfe3ff}
+  .links a.gold{background:#2a2412;color:#e0c56a;border-color:#5a4a20}
+  .works{margin-top:10px;border-top:1px dashed #262b34;padding-top:9px}
+  .works .t{font-size:11.5px;color:#7d8797;margin-bottom:4px;letter-spacing:.5px}
+  .work{display:block;padding:5px 9px;border-radius:7px;text-decoration:none;color:#cfd6e2;font-size:12.5px;margin-bottom:3px}
+  .work:hover{background:#1c222b;color:#fff}
+  .work span{color:#7d8797;font-size:11.5px;margin-left:6px}
+  .note{margin-top:20px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
+        border-radius:10px;color:var(--dim);font-size:12.5px}
+  .note b{color:var(--txt)} .note code{background:#22262e;padding:1px 5px;border-radius:4px;color:#d8b98a;font-size:12px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:6px 0 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+<meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><meta name="description" content="Minecraft 地图站与分类目录导航。"><meta property="og:type" content="website"><meta property="og:site_name" content="ZCG MAP"><meta property="og:title" content="地图站导航 · ZCG MAP"><meta property="og:description" content="Minecraft 地图站与分类目录导航。"><meta property="og:image" content="https://doradoragod.github.io/mc-maps/og.png"><meta property="og:url" content="https://doradoragod.github.io/mc-maps/"><meta name="twitter:card" content="summary_large_image"><style id="mc-shell-css">
+/* ============ 拟态玻璃侧栏 · 统一外壳 ============ */
+html { background:#07080c; }
+body{
+  background:
+    radial-gradient(900px 520px at 6% -8%, rgba(123,86,255,.20), transparent 62%),
+    radial-gradient(820px 460px at 96% 108%, rgba(46,168,148,.13), transparent 62%),
+    #0a0c12 !important;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:-12%; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(440px 440px at 16% 24%, rgba(138,92,246,.16), transparent 70%),
+    radial-gradient(400px 400px at 84% 76%, rgba(64,196,172,.10), transparent 70%);
+  filter:blur(14px);
+}
+body > *{ position:relative; z-index:1; }
+#mcSidebar{
+  position:fixed; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; z-index:60; left:16px; top:16px; bottom:16px; width:262px;
+  display:flex; flex-direction:column; padding:16px 14px 12px; border-radius:24px;
+  background:linear-gradient(160deg, rgba(46,50,68,.62), rgba(13,15,23,.74));
+  backdrop-filter: blur(28px) saturate(165%); -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow: 0 30px 70px rgba(0,0,0,.62), 0 2px 0 rgba(255,255,255,.04) inset,
+              inset 0 1px 0 rgba(255,255,255,.10), inset 0 -22px 44px rgba(0,0,0,.28);
+  transition: width .34s cubic-bezier(.4,.15,.2,1), transform .34s cubic-bezier(.4,.15,.2,1);
+  overflow:hidden;
+}
+#mcSidebar::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,0) 36%,
+             rgba(255,255,255,0) 64%, rgba(255,255,255,.05));
+  opacity:.6;
+}
+.sb-brand{display:flex; align-items:center; gap:11px; text-decoration:none; padding:4px 6px 12px; flex:0 0 auto}
+.sb-brand:hover{text-decoration:none}
+.sb-logo{
+  width:40px; height:40px; flex:0 0 auto; border-radius:13px; display:grid; place-items:center; font-size:19px;
+  background:linear-gradient(145deg,#2c2349,#151022);
+  box-shadow:6px 6px 14px rgba(0,0,0,.6), -4px -4px 10px rgba(255,255,255,.06),
+             0 0 0 1px rgba(155,124,240,.25) inset;
+}
+.sb-name{font-weight:800; font-size:15.5px; color:#fff; letter-spacing:.4px; white-space:nowrap; line-height:1.25}
+.sb-name em{font-style:normal; color:#a78bfa}
+.sb-sub{font-size:10.5px; color:#7f8a9f; white-space:nowrap; margin-top:1px}
+.sb-search{position:relative; flex:0 0 auto; margin:0 2px 10px}
+.sb-search input{
+  width:100%; height:38px; border-radius:12px; border:1px solid rgba(255,255,255,.06); outline:none;
+  background:#0d1017; color:#e6e9f0; font-size:12.5px; padding:0 12px 0 33px; font-family:inherit;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), inset -3px -3px 8px rgba(255,255,255,.03);
+}
+.sb-search input::placeholder{color:#68718a}
+.sb-search input:focus{border-color:rgba(155,124,240,.55); box-shadow: inset 4px 4px 10px rgba(0,0,0,.65), 0 0 0 3px rgba(122,79,216,.18)}
+.sb-search span{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#7a86a2; font-size:14px; pointer-events:none}
+.sb-label{font-size:10px; letter-spacing:1.8px; color:#69738c; padding:6px 8px 5px; flex:0 0 auto}
+.sb-nav{display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-item{
+  display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:13px;
+  color:#c3cbdb; text-decoration:none; font-size:13.5px; position:relative; overflow:hidden;
+  background:linear-gradient(145deg, rgba(39,43,59,.60), rgba(18,21,31,.60));
+  box-shadow:5px 5px 13px rgba(0,0,0,.48), -3px -3px 9px rgba(255,255,255,.035),
+             inset 0 0 0 1px rgba(255,255,255,.03);
+  transition: transform .16s, box-shadow .16s, color .16s;
+  white-space:nowrap;
+}
+.sb-item:hover{
+  color:#fff; text-decoration:none; transform:translateX(2px);
+  box-shadow:6px 7px 17px rgba(0,0,0,.52), -3px -3px 9px rgba(255,255,255,.05),
+             inset 0 0 0 1px rgba(155,124,240,.35);
+}
+.sb-item.on{
+  color:#fff; background:linear-gradient(145deg,#2e2557,#1a1531);
+  box-shadow: inset 5px 5px 13px rgba(0,0,0,.6), inset -4px -4px 10px rgba(255,255,255,.05),
+             0 0 0 1px rgba(155,124,240,.5), 0 8px 26px rgba(122,79,216,.30);
+}
+.sb-item.on::before{
+  content:""; position:absolute; left:0; top:18%; bottom:18%; width:3px; border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,#c4b5fd,#8b5cf6); box-shadow:0 0 12px rgba(139,92,246,.9);
+}
+.sb-ico{width:20px; text-align:center; flex:0 0 auto; display:grid; place-items:center; opacity:.92}
+.sb-ico svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.sb-item.on .sb-ico{color:#d8ccff; opacity:1}
+.sb-item:hover .sb-ico{color:#fff}
+.sb-spot{
+  margin:auto 4px 0; padding:12px 13px; border-radius:14px; flex:0 0 auto;
+  background:linear-gradient(150deg, rgba(122,79,216,.20), rgba(20,23,33,.55));
+  border:1px solid rgba(155,124,240,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 5px 5px 14px rgba(0,0,0,.4);
+}
+.sb-spot .t{font-size:12px; color:#d9cdfb; font-weight:700; letter-spacing:.3px}
+.sb-spot .d{font-size:11px; color:#8d97ab; margin-top:2px}
+.sb-spot a{display:inline-block; margin-top:8px; font-size:11.5px; color:#c4b5fd}
+.sb-spot a:hover{color:#fff}
+.sb-item .label{flex:1 1 auto; overflow:hidden; text-overflow:ellipsis}
+.sb-item small{
+  font-size:10px; color:#9aa4b7; background:rgba(0,0,0,.4); padding:1px 7px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.sb-sep{height:1px; margin:10px 4px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent); flex:0 0 auto}
+.sb-cats{display:flex; flex-wrap:wrap; gap:6px; padding:0 4px; flex:0 0 auto}
+.sb-cats a{
+  font-size:11px; color:#a9b3c6; text-decoration:none; padding:3px 9px; border-radius:999px;
+  background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.055);
+  box-shadow:3px 3px 8px rgba(0,0,0,.35);
+  transition:.16s;
+}
+.sb-cats a:hover{color:#fff; border-color:rgba(155,124,240,.45); text-decoration:none}
+.sb-foot{margin-top:10px; padding-top:12px; display:flex; flex-direction:column; gap:7px; flex:0 0 auto}
+.sb-src{display:flex; flex-wrap:wrap; gap:5px; padding:0 2px}
+.sb-src span{font-size:10px; color:#9aa4b7; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); padding:1px 7px; border-radius:999px}
+.sb-upd{font-size:10px; color:#5f6a7d; padding:0 4px; white-space:nowrap}
+.sb-collapse{
+  display:flex; align-items:center; justify-content:center; gap:6px; height:32px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.07); color:#9aa4b7; font-size:11.5px;
+  background:linear-gradient(145deg,rgba(41,45,61,.6),rgba(17,20,29,.6));
+  box-shadow:4px 4px 11px rgba(0,0,0,.48), -3px -3px 8px rgba(255,255,255,.03);
+  transition:.16s;
+}
+.sb-collapse:hover{color:#d7ccff; border-color:rgba(155,124,240,.4)}
+@media (min-width:1001px){ body{ padding-left:298px !important; } }
+@media (min-width:1001px){ body.sb-mini{ padding-left:112px !important; } }
+body.sb-mini #mcSidebar{ width:78px; padding:16px 11px 12px; }
+body.sb-mini .sb-brand{ justify-content:center; padding:4px 0 12px }
+body.sb-mini .sb-brand > div:last-child,
+body.sb-mini .sb-search,
+body.sb-mini .sb-label,
+body.sb-mini .sb-item .label,
+body.sb-mini .sb-item small,
+body.sb-mini .sb-cats,
+body.sb-mini .sb-spot,
+body.sb-mini .sb-src,
+body.sb-mini .sb-upd,
+body.sb-mini .sb-collapse span{ display:none; }
+body.sb-mini .sb-item{ justify-content:center; padding:11px 0; }
+body.sb-mini .sb-collapse{ font-size:0; }
+#sbBurger{
+  position:fixed; left:14px; top:14px; z-index:70; width:44px; height:44px; border-radius:14px;
+  display:none; align-items:center; justify-content:center; cursor:pointer; color:#e6e9f0; font-size:18px;
+  background:rgba(24,27,38,.72); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+}
+#sbScrim{position:fixed; inset:0; z-index:55; background:rgba(4,5,9,.55); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .25s}
+@media (max-height:820px){ .sb-spot{display:none} }
+@media (max-width:1000px){
+  body{ padding-left:0 !important; }
+  #mcSidebar{ left:0; top:0; bottom:0; width:286px; border-radius:0 24px 24px 0; transform:translateX(-108%); }
+  body.sb-open #mcSidebar{ transform:none; }
+  body.sb-open #sbScrim{ opacity:1; pointer-events:auto; }
+  #sbBurger{ display:flex; }
+  body.sb-open{ overflow:hidden; }
+}
+
+body{ overflow-x:hidden; }
+@media (max-width:1000px){
+  .search, .search input{ max-width:100%; min-width:0; }
+  .search input{ flex:1 1 auto; }
+}
+/* 旧导航让位 */
+body[data-page="home"] .nav,
+body[data-page="picks"] .nav{ display:none !important; }
+body[data-page="daily"] .top{ display:none !important; }
+body[data-page="favs"] header .nav a{ display:none !important; }
+</style>
+</head>
+<body><script>document.body.setAttribute("data-page","portal");try{if(localStorage.getItem("mc_shell_mini")==="1")document.body.classList.add("sb-mini");}catch(e){}</script>
+<button id="sbBurger" aria-label="打开菜单">☰</button>
+<div id="sbScrim"></div>
+<aside id="mcSidebar" aria-label="站点导航">
+  <a class="sb-brand" href="index.html">
+    <div class="sb-logo"><svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="sbgrad" x1="4" y1="3" x2="20" y2="21"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M12 3 20 7.4v9.2L12 21 4 16.6V7.4z" fill="rgba(124,58,237,.22)" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 7.4 12 12l8-4.6M12 12v9" stroke="url(#sbgrad)" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg></div>
+    <div><div class="sb-name">ZCG <em>MAP</em></div><div class="sb-sub">Minecraft 地图库 · 8,820 张</div></div>
+  </a>
+  <form class="sb-search" action="mc_maps_db.html" method="get">
+    <span>⌕</span><input type="search" name="q" placeholder="搜索地图 / 类型 / 作者" autocomplete="off">
+  </form>
+  <div class="sb-label">浏览</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="index.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="label">首页</span></a>
+    <a class="sb-item" href="mc_maps_db.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><span class="label">全部地图</span><small>8,820</small></a>
+    <a class="sb-item" href="daily.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="label">每日推荐</span></a>
+    <a class="sb-item" href="mc_picks.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span class="label">精选推荐</span><small>64</small></a>
+    <a class="sb-item" href="mc_horror_maps.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0 1 14 0v9l-2.3-1.7L14.4 20l-2.4-1.7L9.6 20l-2.3-1.7z"/><circle cx="9.6" cy="10.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="10.4" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="label">恐怖专题</span></a>
+    <a class="sb-item on" href="mc_map_portal.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="label">地图站导航</span></a>
+    <a class="sb-item" href="mc_favs.html"><span class="sb-ico"><svg viewBox="0 0 24 24"><path d="M12 20.3 5.6 14a4.6 4.6 0 0 1 6.4-6.6l.05.05.05-.05A4.6 4.6 0 0 1 18.4 14z"/></svg></span><span class="label">我的收藏</span></a>
+  </nav>
+  <div class="sb-sep"></div>
+  <div class="sb-label">快捷分类</div>
+  <div class="sb-cats">
+    <a href="mc_maps_db.html?cat=%E6%81%90%E6%80%96">恐怖</a>
+    <a href="mc_maps_db.html?cat=%E5%86%92%E9%99%A9%2F%E5%89%A7%E6%83%85">冒险/剧情</a>
+    <a href="mc_maps_db.html?cat=%E8%A7%A3%E8%B0%9C">解谜</a>
+    <a href="mc_maps_db.html?cat=%E8%B7%91%E9%85%B7">跑酷</a>
+    <a href="mc_maps_db.html?cat=CTM">CTM</a>
+    <a href="mc_maps_db.html?cat=%E5%9F%BA%E5%B2%A9%E7%89%88">基岩版</a>
+  </div>
+  <div class="sb-spot">
+    <div class="t">今日推荐 · Daily Pick</div>
+    <div class="d">每天一张，人工挑过并写推荐语</div>
+    <a href="daily.html">去看看 →</a>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-src"><span>MapCraft</span><span>9Minecraft</span><span>MCPEDL</span><span>MinecraftMaps</span></div>
+    <div class="sb-upd">数据更新 2026-12-12 16:44</div>
+    <div class="sb-collapse" id="sbCollapse"><span>⟨⟨ 收起侧栏</span></div>
+  </div>
+</aside>
+<header>
+  <h1>Minecraft <b>地图站导航</b> · 分类目录</h1>
+  <div class="sub">主流站点 <span id="siteCount"></span> 个 · 地图分类 <span id="catCount"></span> 类 · 全文搜索即时过滤 · <a href="mc_favs.html" data-fav-link style="color:#e0c56a">★ 收藏 <span data-fav-count>0</span></a></div>
+  <div class="tabs">
+    <div class="tab on" data-pane="sites">① 站点导航</div>
+    <div class="tab" data-pane="cats">② 分类目录</div>
+    <div class="tab" data-pane="topic">③ 专题入口</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="bar">
+    <input type="search" id="q" placeholder="搜索：站点名 / 分类 / 关键词（如 CTM、恐怖、跑酷、中文、基岩）…">
+    <span class="chip on" data-f="all">全部</span>
+    <span class="chip" data-f="cn">只看中文站</span>
+    <span class="chip" data-f="intl">只看国际站</span>
+    <span class="chip" data-f="nofilter">免版本筛选</span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- ============ 站点 ============ -->
+  <div class="pane on" id="pane-sites">
+    <div class="grid" id="siteGrid"></div>
+  </div>
+
+  <!-- ============ 分类 ============ -->
+  <div class="pane" id="pane-cats">
+    <div class="legend">
+      <span>说明：MapCraft 与 MinecraftMaps 的分类页通常自带「按版本筛选」，找对应版本最省事。</span>
+    </div>
+    <div class="grid" id="catGrid" style="margin-top:12px"></div>
+  </div>
+
+  <!-- ============ 专题 ============ -->
+  <div class="pane" id="pane-topic">
+    <div class="grid" id="topicGrid"></div>
+  </div>
+
+  <div class="note">
+    <b>关于 403：</b>Planet Minecraft、CurseForge、MinecraftMaps 对脚本访问有 Cloudflare 拦截，我这边探测返回 403，<b>但浏览器正常打开</b>，不是死链。<br>
+    <b>下载方式：</b>MapCraft / MinecraftMaps 多数地图页有「Download」按钮；PMC 是「Download」按钮 + 外部镜像；CurseForge 走 Files 页。<br>
+    <b>安装：</b>解压 → 把含 <code>level.dat</code> 的文件夹放进 <code>saves</code>（你现在是 <code>D:\.05\Minecraft\.minecraft\versions\1.18.1\saves</code>）。<br>
+    <b>版本：</b>地图页都会标版本；跨版本极易坏档，建议按图建独立实例。带内置资源包的图进图黑屏几秒属正常。<br>
+    <b>恐怖地图专页：</b><a href="mc_horror_maps.html" style="color:#9fc4ff">mc_horror_maps.html</a>（51 张，含模式/版本筛选）
+  </div>
+</div>
+
+<script src="fav.js"></script>
+<script>
+/* ---------------- 站点数据 ---------------- */
+const SITES = [
+  // 中文
+  {n:"BBSMC 我的世界社区", u:"https://bbsmc.net/", k:"中文社区", g:"cn",
+   d:"目前最活跃的中文资源社区，模组/整合包/资源包/数据包，地图区更新快。",
+   l:[["首页", "https://bbsmc.net/"], ["资源区", "https://bbsmc.net/forums/project"]]},
+  {n:"麦块社区 · 地图广场", u:"https://bbs.minekuai.com/resources/maps", k:"中文地图区", g:"cn",
+   d:"专门的地图存档板块：建筑、解谜、跑酷、生存，支持直接导入云服联机。",
+   l:[["地图广场", "https://bbs.minekuai.com/resources/maps"]]},
+  {n:"MCBBS 纪念版", u:"https://www.mcbbs.co/forum.php", k:"中文老站存档", g:"cn",
+   d:"原 MCBBS 已停运，这是社区保留的纪念/存档版，老教程老资源还能翻。",
+   l:[["论坛", "https://www.mcbbs.co/forum.php"]]},
+  {n:"苦力怕论坛", u:"https://klpbbs.com/", k:"中文社区", g:"cn",
+   d:"老牌中文社区，地图、存档、联机、教程都有。",
+   l:[["首页", "https://klpbbs.com/"]]},
+  {n:"MC 百科", u:"https://www.mcmod.cn/", k:"资料站", g:"cn",
+   d:"模组/整合包资料库，找「某张图需要什么模组」时最有用。",
+   l:[["首页", "https://www.mcmod.cn/"]]},
+  {n:"中文 Minecraft Wiki", u:"https://zh.minecraft.wiki/", k:"百科", g:"cn",
+   d:"查命令、机制、版本差异。做图/改图必备。",
+   l:[["首页", "https://zh.minecraft.wiki/"]]},
+
+  // 国际综合
+  {n:"Planet Minecraft", u:"https://www.planetminecraft.com/projects/", k:"全球最大", g:"intl",
+   d:"全球最大的地图/建筑社区，Adventure、CTM、Parkour 分类齐全，剧情图多来自这里。",
+   l:[["全部项目", "https://www.planetminecraft.com/projects/"],
+      ["搜 adventure", "https://www.planetminecraft.com/projects/?keywords=adventure"],
+      ["搜 horror", "https://www.planetminecraft.com/projects/?keywords=horror"],
+      ["搜 ctm", "https://www.planetminecraft.com/projects/?keywords=ctm"]]},
+  {n:"MinecraftMaps.com", u:"https://www.minecraftmaps.com/", k:"专用地图站", g:"intl",
+   d:"纯地图站，Java + 基岩，分类清楚，每张图带安装说明。",
+   l:[["恐怖", "https://www.minecraftmaps.com/horror"],
+      ["冒险", "https://www.minecraftmaps.com/adventure-maps"],
+      ["解谜", "https://www.minecraftmaps.com/puzzle-maps"],
+      ["跑酷", "https://www.minecraftmaps.com/parkour-maps"],
+      ["CTM", "https://www.minecraftmaps.com/ctm-maps"],
+      ["热门", "https://www.minecraftmaps.com/popular-maps"]]},
+  {n:"MapCraft.me", u:"https://mapcraft.me/", k:"可版本筛选", g:"intl",
+   d:"349 张恐怖图、1400+ 跑酷图等；最大优势是能按 Minecraft 版本筛，站内提供 Download 按钮。",
+   l:[["恐怖", "https://mapcraft.me/horror-maps/"],
+      ["冒险", "https://mapcraft.me/adventure-maps/"],
+      ["跑酷", "https://mapcraft.me/parkour-maps/"],
+      ["解谜", "https://mapcraft.me/puzzle-maps/"],
+      ["CTM", "https://mapcraft.me/ctm-maps/"],
+      ["基岩", "https://mapcraft.me/bedrock-maps/"]]},
+  {n:"CurseForge · Worlds", u:"https://www.curseforge.com/minecraft/worlds", k:"模组平台", g:"intl",
+   d:"世界/地图分区，整合包作者常在这发；下载需走 Files 页。",
+   l:[["世界分类", "https://www.curseforge.com/minecraft/worlds"]]},
+  {n:"9Minecraft", u:"https://www.9minecraft.net/category/maps/", k:"搬运站", g:"intl",
+   d:"更新快、覆盖面广，但广告多，注意别下到 exe。",
+   l:[["地图分类", "https://www.9minecraft.net/category/maps/"]]}
+];
+
+/* ---------------- 分类数据 ---------------- */
+const CATS = [
+  {n:"剧情 / 冒险 Adventure", k:"story", d:"有对白、有章节、有结局的叙事图。你刚通关的 REVENGE 属这类。",
+   l:[["MapCraft 冒险", "https://mapcraft.me/adventure-maps/"],
+      ["MinecraftMaps 冒险", "https://www.minecraftmaps.com/adventure-maps"],
+      ["PMC 搜索", "https://www.planetminecraft.com/projects/?keywords=adventure"]],
+   w:[["恐怖剧情专页（51 张）", "mc_horror_maps.html", "本地"],["Asleep at the wheel…", "https://mapcraft.me/horror-maps/asleep-at-the-wheel-", "1.20.1"],["COMPLEXITY", "https://mapcraft.me/horror-maps/complexity", "26.3"]]},
+  {n:"恐怖 Horror", k:"horror", d:"jumpscare、追逐、心理压迫。版本敏感，优先选标注版本的。",
+   l:[["MapCraft 恐怖", "https://mapcraft.me/horror-maps/"],
+      ["MinecraftMaps 恐怖", "https://www.minecraftmaps.com/horror"],
+      ["PMC 搜索", "https://www.planetminecraft.com/projects/?keywords=horror"]],
+   w:[["本地恐怖清单", "mc_horror_maps.html", "51 张"],["FRANK'S PLACE", "https://mapcraft.me/horror-maps/frank-s-place", "1.19.2"]]},
+  {n:"解谜 Puzzle", k:"puzzle", d:"密码、机关、找钥匙。恐怖图常带解谜，纯解谜更轻松。",
+   l:[["MapCraft 解谜", "https://mapcraft.me/puzzle-maps/"],
+      ["MinecraftMaps 解谜", "https://www.minecraftmaps.com/puzzle-maps"]]},
+  {n:"跑酷 Parkour", k:"parkour", d:"跳跃挑战，数量最多的一类（MapCraft 1400+）。",
+   l:[["MapCraft 跑酷", "https://mapcraft.me/parkour-maps/"],
+      ["MinecraftMaps 跑酷", "https://www.minecraftmaps.com/parkour-maps"]]},
+  {n:"CTM（完整方块挑战）", k:"ctm", d:"收集羊毛/资源通关，难度高、时长长，代表作 Vechs 系。",
+   l:[["MapCraft CTM", "https://mapcraft.me/ctm-maps/"],
+      ["MinecraftMaps CTM", "https://www.minecraftmaps.com/ctm-maps"],
+      ["PMC 搜索", "https://www.planetminecraft.com/projects/?keywords=ctm"]]},
+  {n:"生存 Survival", k:"survival", d:"空岛、生存挑战、资源管理。",
+   l:[["MapCraft 生存", "https://mapcraft.me/survival-maps/"],
+      ["MinecraftMaps 生存", "https://www.minecraftmaps.com/survival-maps"]]},
+  {n:"建筑 Creation", k:"creation", d:"纯展示建筑/城市/地标，用来逛和截图。",
+   l:[["MapCraft 建筑", "https://mapcraft.me/creation-maps/"],
+      ["MinecraftMaps 建筑", "https://www.minecraftmaps.com/creation-maps"]]},
+  {n:"小游戏 Game Maps", k:"game", d:"跑酷小游戏、Party 图、各类 mini game 合集。",
+   l:[["MapCraft 小游戏", "https://mapcraft.me/game-maps/"]]},
+  {n:"PVP", k:"pvp", d:"竞技、决斗、塔防对抗，多人向。",
+   l:[["MapCraft PVP", "https://mapcraft.me/pvp-maps/"],
+      ["MinecraftMaps PVP", "https://www.minecraftmaps.com/pvp-maps"]]},
+  {n:"PvE", k:"pve", d:"打怪防守、波次生存，单人或多人都能玩。",
+   l:[["MapCraft PvE", "https://mapcraft.me/pve-maps/"]]},
+  {n:"寻宝 / 找按钮 Finding", k:"finding", d:"找东西、找按钮，轻松向，适合多人。",
+   l:[["MapCraft 寻宝", "https://mapcraft.me/finding-maps/"],
+      ["MinecraftMaps 寻宝", "https://www.minecraftmaps.com/finding-maps"]]},
+  {n:"逃脱 Escape", k:"escape", d:"密室逃脱，找线索开门。",
+   l:[["MapCraft 逃脱", "https://mapcraft.me/escape-maps/"],
+      ["MinecraftMaps 逃脱", "https://www.minecraftmaps.com/escape-maps"]]},
+  {n:"迷宫 Maze", k:"maze", d:"迷宫 + 少量恐怖元素，短平快。",
+   l:[["MapCraft 迷宫", "https://mapcraft.me/maze-maps/"]]},
+  {n:"跳楼机 Dropper", k:"dropper", d:"向下坠落穿环，考验反应。",
+   l:[["MapCraft 跳楼机", "https://mapcraft.me/dropper-maps/"],
+      ["MinecraftMaps 跳楼机", "https://www.minecraftmaps.com/dropper-maps"]]},
+  {n:"捉迷藏 Hide & Seek", k:"hns", d:"躲猫猫，多人娱乐向。",
+   l:[["MapCraft 捉迷藏", "https://mapcraft.me/hide-and-seek-maps/"]]},
+  {n:"基岩版 Bedrock", k:"bedrock", d:"手机/Win10 版专用，格式是 .mcworld。",
+   l:[["MapCraft 基岩", "https://mapcraft.me/bedrock-maps/"],
+      ["MinecraftMaps 基岩", "https://www.minecraftmaps.com/bedrock-maps"]]},
+  {n:"中文原创", k:"cn", d:"国内作者剧情图，B 站视频简介/评论区常放下载。",
+   l:[["BBSMC", "https://bbsmc.net/"],
+      ["麦块地图广场", "https://bbs.minekuai.com/resources/maps"],
+      ["B 站搜索", "https://search.bilibili.com/all?keyword=%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C%20%E5%9C%B0%E5%9B%BE"]],
+   w:[["至死不渝的爱", "https://search.bilibili.com/all?keyword=%E8%87%B3%E6%AD%BB%E4%B8%8D%E6%B8%9D%E7%9A%84%E7%88%B1", "B站"],
+      ["史蒂芬案", "https://search.bilibili.com/all?keyword=%E5%8F%B2%E8%92%82%E8%8A%AC%E6%A1%88", "B站"]]}
+];
+
+/* ---------------- 渲染 ---------------- */
+const state={q:"",f:"all",pane:"sites"};
+const $=s=>document.querySelector(s);
+$("#siteCount").textContent=SITES.length;
+$("#catCount").textContent=CATS.length;
+
+function siteCard(s){
+  return `<div class="card" data-g="${s.g}" data-k="${(s.n+s.k+s.d).toLowerCase()}">
+    <h3><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a>
+      <span class="badge ${s.g}">${s.k}</span></h3>
+    <div class="tagline">${s.d}</div>
+    <div class="links">${s.l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>
+  </div>`;
+}
+function catCard(c){
+  const works = c.w? `<div class="works"><div class="t">代表 / 直达作品</div>${
+      c.w.map(([t,u,v])=>`<a class="work" href="${u}" target="_blank" rel="noopener">${t}<span>${v||""}</span></a>`).join("")}</div>`:"";
+  return `<div class="card" data-k="${(c.n+c.d+c.k).toLowerCase()}">
+    <h3><a href="${c.l[0][1]}" target="_blank" rel="noopener">${c.n}</a></h3>
+    <div class="tagline">${c.d}</div>
+    <div class="links">${c.l.map(([t,u],i)=>`<a class="${i===0?"gold":""}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>
+    ${works}
+  </div>`;
+}
+function render(){
+  const q=state.q.trim().toLowerCase();
+  const pass=t=>!q||q.split(/\s+/).every(w=>t.includes(w));
+
+  // 站点
+  let sc=SITES.filter(s=>pass((s.n+s.k+s.d+s.l.map(x=>x[0]).join(" ")).toLowerCase()));
+  if(state.f==="cn") sc=sc.filter(s=>s.g==="cn");
+  if(state.f==="intl") sc=sc.filter(s=>s.g==="intl");
+  $("#siteGrid").innerHTML = sc.length? sc.map(siteCard).join("") :
+    '<div class="card"><div class="tagline">没有匹配的站点</div></div>';
+
+  // 分类
+  let cc=CATS.filter(c=>pass((c.n+c.d+c.k+(c.w||[]).map(w=>w[0]).join(" ")).toLowerCase()));
+  $("#catGrid").innerHTML = cc.length? cc.map(catCard).join("") :
+    '<div class="card"><div class="tagline">没有匹配的分类</div></div>';
+
+  // 专题
+  const topics=[
+    {n:"★ 精选推荐（63 张，中文解读 + 推荐理由）", u:"mc_picks.html", k:"保留原文 + 中文", d:"我按热度挑出各分类最能打的地图，逐条写中文解读和「为什么值得玩」，作者英文原文保留可展开。", l:[["打开精选", "mc_picks.html"]]},
+    {n:"★★ 首页（分类 TOP 100）", u:"mc_home.html", k:"总榜 + 16 类热度榜", d:"按浏览量排行：全站总榜 TOP100，以及恐怖/冒险/解谜/跑酷/CTM 等每类 TOP100，卡片带预览图、版本、体积与来源页入口。", l:[["进入首页", "mc_home.html"]]},
+    {n:"★ 地图库（1420 张，离线可搜）", u:"mc_maps_db.html", k:"抓取的真实条目", d:"把 MapCraft 16 个分类的 1420 张地图标题/版本/大小/简介/作者/日期/浏览量全抓进来了，可在本页直接搜索、按分类和版本筛选，点开即到下载页。", l:[["打开地图库", "mc_maps_db.html"]]},
+    {n:"恐怖地图专页（本地）", u:"mc_horror_maps.html", k:"51 张 · 可筛模式/版本", d:"我自己整理的恐怖图清单，提供来源页与详情，支持单人/多人筛选。", l:[["打开", "mc_horror_maps.html"]]},
+    {n:"剧情图一条龙", u:"https://mapcraft.me/adventure-maps/", k:"从哪找 → 怎么装", d:"先 MapCraft 冒险分类按版本筛 → 看基岩/Java → 解压进 saves。", l:[["MapCraft 冒险", "https://mapcraft.me/adventure-maps/"],["MinecraftMaps 冒险", "https://www.minecraftmaps.com/adventure-maps"]]},
+    {n:"中文原创怎么找", u:"https://search.bilibili.com/all?keyword=%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C%20%E6%81%90%E6%80%96%E5%9C%B0%E5%9B%BE", k:"B 站 + 论坛", d:"B 站看实况找名字 → 简介/评论区拿链接 → 麦块或 BBSMC 兜底。", l:[["B 站搜索", "https://search.bilibili.com/all?keyword=%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C%20%E6%81%90%E6%80%96%E5%9C%B0%E5%9B%BE"],["麦块", "https://bbs.minekuai.com/resources/maps"],["BBSMC", "https://bbsmc.net/"]]},
+    {n:"按版本找图", u:"https://mapcraft.me/", k:"最实用", d:"MapCraft 每类都能按版本筛；MinecraftMaps 地图页也标版本。", l:[["MapCraft 首页", "https://mapcraft.me/"],["1.20.1 恐怖", "https://mapcraft.me/horror-maps/v1.20.1/"],["1.19.2 恐怖", "https://mapcraft.me/horror-maps/v1.19.2/"],["1.18.1 恐怖", "https://mapcraft.me/horror-maps/v1.18.1/"]]}
+  ];
+  $("#topicGrid").innerHTML = topics.map(t=>`<div class="card">
+      <h3><a href="${t.u}" target="_blank" rel="noopener">${t.n}</a><span class="badge spec">${t.k}</span></h3>
+      <div class="tagline">${t.d}</div>
+      <div class="links">${t.l.map(([a,b])=>`<a href="${b}" target="_blank" rel="noopener">${a}</a>`).join("")}</div>
+    </div>`).join("");
+
+  const n = state.pane==="sites"? sc.length : state.pane==="cats"? cc.length : topics.length;
+  $("#count").textContent = "当前显示 "+n+" 项";
+}
+
+/* 交互 */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  state.pane=t.dataset.pane;
+  $("#pane-"+state.pane).classList.add("on");
+  render();
+});
+$("#q").addEventListener("input",e=>{ state.q=e.target.value; render(); });
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); state.f=c.dataset.f; render();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="/" && document.activeElement.id!=="q"){e.preventDefault(); $("#q").focus();} });
+
+render();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  var b=document.getElementById('sbBurger'), s=document.getElementById('sbScrim');
+  function open(v){document.body.classList.toggle('sb-open',v);}
+  if(b) b.addEventListener('click',function(){open(!document.body.classList.contains('sb-open'));});
+  if(s) s.addEventListener('click',function(){open(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false);});
+  var c=document.getElementById('sbCollapse');
+  if(c) c.addEventListener('click',function(){
+    var m=document.body.classList.toggle('sb-mini');
+    try{localStorage.setItem('mc_shell_mini',m?'1':'0');}catch(e){}
+  });
+  var fav=document.querySelectorAll('[data-fav-count]');
+  function syncFav(){
+    try{
+      var raw=localStorage.getItem('mc_favs_v1'); var arr=raw?JSON.parse(raw):[]; if(!Array.isArray(arr))arr=[];
+      fav.forEach(function(el){el.textContent=arr.length;});
+    }catch(e){}
+  }
+  syncFav(); window.addEventListener('storage',syncFav);
+})();
+</script>
+<footer class="site-disclaimer" style="margin:48px 16px 0;padding:20px 16px 36px;border-top:1px solid #2a3140;color:#8b94a5;font-size:12px;line-height:1.8;text-align:center">
+  <p style="margin:0 0 8px"><b>免责声明</b></p>
+  <p style="margin:0 0 6px">本站（ZCG MAP）是个人非商业的 Minecraft 地图索引站点，与 Mojang Studios、Microsoft 没有任何关联，也未获得其认可或赞助。Minecraft 是 Mojang Synergies AB 的商标。</p>
+  <p style="margin:0 0 6px">站内地图的名称、简介、作者信息、预览图及下载资源的版权归各自作者与来源网站所有。数据与预览图整理自 MapCraft、9Minecraft、MCPEDL、MinecraftMaps 等公开页面，仅供学习交流与索引展示。</p>
+  <p style="margin:0 0 6px">本站不提供地图直链下载，所有下载入口均跳转至来源网站页面；地图预览图均通过来源网站外链展示，本站仅保留分类占位图与站点图标。如您认为本站内容侵犯了您的权益，请通过 <a href="https://github.com/doradoragod/mc-maps/issues" target="_blank" rel="noopener" style="color:#9fc4ff">GitHub Issues</a> 告知并提供相关链接，核实后会尽快删除或下架相关内容。</p>
+  <p style="margin:0">中文解读与推荐语为本站原创，转载请注明来源。</p>
+</footer>
+</body>
+</html>
